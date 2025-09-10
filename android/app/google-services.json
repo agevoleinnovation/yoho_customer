@@ -1,0 +1,107 @@
+{
+  "project_info": {
+    "project_number": "898583589699",
+    "firebase_url": "https://yoho-2025-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "yoho-2025",
+    "storage_bucket": "yoho-2025.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:898583589699:android:997e79508f4eca8dcf35f6",
+        "android_client_info": {
+          "package_name": "com.agevole.yoho"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "898583589699-hvmkv1ta7pn8bruhjn5scmpfqt1e05se.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.agevole.yoho",
+            "certificate_hash": "2993f9a34276b4ba9932d1f649b59c46f6291333"
+          }
+        },
+        {
+          "client_id": "898583589699-ic6l8qisfo0b9a5h399plu21d2ar6138.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.agevole.yoho",
+            "certificate_hash": "792ce0e4ee69c493834da67cc50926a167e047a2"
+          }
+        },
+        {
+          "client_id": "898583589699-p43ulramhc6l7rm66qevdsaci0t2asq4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4l2nmPX73GRGn-AUGTi--J2ivDlR9JqI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "898583589699-p43ulramhc6l7rm66qevdsaci0t2asq4.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "898583589699-pggj2ptspv09qc4b2f5ab4c6iu4pu07t.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.agevole.yoho"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:898583589699:android:d9ea3f640db0882ccf35f6",
+        "android_client_info": {
+          "package_name": "com.agevole.yohopartner"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "898583589699-ossv570kfgaajeqitgej7dtosahjocej.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.agevole.yohopartner",
+            "certificate_hash": "2993f9a34276b4ba9932d1f649b59c46f6291333"
+          }
+        },
+        {
+          "client_id": "898583589699-p43ulramhc6l7rm66qevdsaci0t2asq4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4l2nmPX73GRGn-AUGTi--J2ivDlR9JqI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "898583589699-p43ulramhc6l7rm66qevdsaci0t2asq4.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "898583589699-pggj2ptspv09qc4b2f5ab4c6iu4pu07t.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.agevole.yoho"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
