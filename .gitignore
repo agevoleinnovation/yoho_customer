@@ -1,7 +1,8 @@
 /.flutter-plugins
 /.flutter-plugins-dependencies
 /pubspec.lock
-/build/
+/android/local.properties
+/android/app/release/
 /.idea/
 /.dart_tool/
-
+/build/
