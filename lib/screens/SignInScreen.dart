@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:taxi_booking/screens/DashBoardVehicles.dart';
 
 import '../../components/OTPDialog.dart';
 import '../../main.dart';
@@ -93,7 +94,7 @@ class SignInScreenState extends State<SignInScreen> {
               });
             });
             appStore.setLoading(false);
-            launchScreen(context, DashBoardScreen(),
+            launchScreen(context, DashboardVehicles(),
                 isNewTask: true, pageRouteAnimation: PageRouteAnimation.Slide);
           }).catchError((e) {
             appStore.setLoading(false);
@@ -110,7 +111,7 @@ class SignInScreenState extends State<SignInScreen> {
                 userType: RIDER,
               );
             } else {
-              launchScreen(context, DashBoardScreen(),
+              launchScreen(context, DashboardVehicles(),
                   isNewTask: true,
                   pageRouteAnimation: PageRouteAnimation.Slide);
             }
@@ -158,42 +159,46 @@ class SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: white,
       body: Stack(
         children: [
           Form(
             key: formKey,
             child: SingleChildScrollView(
-              padding: EdgeInsets.all(16.0),
+              padding: const EdgeInsets.all(24),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   SizedBox(height: context.statusBarHeight + 16),
-                  ClipRRect(
-                      borderRadius: radius(50),
-                      child: Image.asset(ic_app_logo, width: 100, height: 100)),
-                  SizedBox(height: 16),
-                  InkWell(
-                      onTap: () {
-                        // try{
-                        throw Exception("CHECKING  EXCEPTION::::");
-                        // }catch(error,stack){
-                        throw Exception("CHECKING  EXCEPTION222::::");
-                        // FirebaseCrashlytics.instance.recordError(error, stack);
-                        // }
-                      },
-                      child: Text(language.welcome,
-                          style: boldTextStyle(size: 22))),
-                  RichText(
-                    text: TextSpan(
-                      children: [
-                        TextSpan(
-                            text: '${language.signContinue} ',
-                            style: primaryTextStyle(size: 14)),
-                        TextSpan(text: '🚗', style: primaryTextStyle(size: 20)),
-                      ],
-                    ),
+
+                  /// 🖼 TOP ILLUSTRATION (NEW)
+                  Image.asset(
+                    'assets/images/login_img.png',
+                    height: 260,
+                    fit: BoxFit.contain,
                   ),
-                  SizedBox(height: 40),
+
+                  const SizedBox(height: 32),
+
+                  /// TITLE
+                  Text(
+                    language.welcome,
+                    style: boldTextStyle(size: 26),
+                    textAlign: TextAlign.center,
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  /// SUBTITLE
+                  Text(
+                    language.signContinue,
+                    style: secondaryTextStyle(size: 15),
+                    textAlign: TextAlign.center,
+                  ),
+
+                  const SizedBox(height: 32),
+
+                  /// EMAIL
                   AppTextField(
                     controller: emailController,
                     nextFocus: passFocus,
@@ -201,27 +206,38 @@ class SignInScreenState extends State<SignInScreen> {
                     textFieldType: TextFieldType.EMAIL,
                     keyboardType: TextInputType.emailAddress,
                     errorThisFieldRequired: language.thisFieldRequired,
-                    decoration: inputDecoration(context, label: language.email),
+                    decoration: inputDecoration(
+                      context,
+                      label: language.email,
+                    ),
                   ),
-                  SizedBox(height: 16),
+
+                  const SizedBox(height: 16),
+
+                  /// PASSWORD
                   AppTextField(
                     controller: passController,
                     focus: passFocus,
                     autoFocus: false,
                     textFieldType: TextFieldType.PASSWORD,
                     errorThisFieldRequired: language.thisFieldRequired,
-                    decoration:
-                        inputDecoration(context, label: language.password),
+                    decoration: inputDecoration(
+                      context,
+                      label: language.password,
+                    ),
                   ),
-                  SizedBox(height: 16),
+
+                  const SizedBox(height: 16),
+
+                  /// REMEMBER + FORGOT
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Row(
                         children: [
                           SizedBox(
-                            height: 18.0,
-                            width: 18.0,
+                            height: 18,
+                            width: 18,
                             child: Checkbox(
                               materialTapTargetSize:
                                   MaterialTapTargetSize.shrinkWrap,
@@ -241,35 +257,37 @@ class SignInScreenState extends State<SignInScreen> {
                                   await sharedPref.setString(
                                       USER_PASSWORD, passController.text);
                                 }
-
                                 setState(() {});
                               },
                             ),
                           ),
-                          SizedBox(width: 8),
-                          inkWellWidget(
-                            onTap: () async {
-                              mIsRemember = !mIsRemember;
-                              setState(() {});
-                            },
-                            child: Text(language.rememberMe,
-                                style: primaryTextStyle(size: 14)),
-                          ),
+                          const SizedBox(width: 8),
+                          Text(language.rememberMe,
+                              style: primaryTextStyle(size: 14)),
                         ],
                       ),
                       inkWellWidget(
                         onTap: () {
-                          launchScreen(context, ForgotPasswordScreen(),
-                              pageRouteAnimation:
-                                  PageRouteAnimation.SlideBottomTop);
+                          launchScreen(
+                            context,
+                            ForgotPasswordScreen(),
+                            pageRouteAnimation:
+                                PageRouteAnimation.SlideBottomTop,
+                          );
                         },
-                        child: Text(language.forgotPassword,
-                            style: primaryTextStyle()),
+                        child: Text(
+                          language.forgotPassword,
+                          style: primaryTextStyle(),
+                        ),
                       ),
                     ],
                   ),
-                  SizedBox(height: 16),
+
+                  const SizedBox(height: 16),
+
+                  /// TERMS & PRIVACY
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
                         height: 18,
@@ -281,39 +299,37 @@ class SignInScreenState extends State<SignInScreen> {
                           value: isAcceptTermsNPrivacy,
                           shape:
                               RoundedRectangleBorder(borderRadius: radius(4)),
-                          onChanged: (v) async {
+                          onChanged: (v) {
                             isAcceptTermsNPrivacy = v!;
                             setState(() {});
                           },
                         ),
                       ),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: RichText(
                           text: TextSpan(
                             children: [
                               TextSpan(
-                                  text: language.iAgreeToThe + " ",
-                                  style: primaryTextStyle(size: 12)),
+                                text: language.iAgreeToThe + " ",
+                                style: primaryTextStyle(size: 12),
+                              ),
                               TextSpan(
                                 text:
                                     language.termsConditions.splitBefore(' &'),
                                 style: boldTextStyle(
-                                    color: primaryColor, size: 14),
+                                    color: primaryColor, size: 13),
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () {
                                     if (appStore.termsCondition != null &&
                                         appStore.termsCondition!.isNotEmpty) {
                                       launchScreen(
-                                          context,
-                                          TermsConditionScreen(
-                                              title: language.termsConditions,
-                                              subtitle:
-                                                  appStore.termsCondition),
-                                          pageRouteAnimation:
-                                              PageRouteAnimation.Slide);
-                                    } else {
-                                      toast(language.txtURLEmpty);
+                                        context,
+                                        TermsConditionScreen(
+                                          title: language.termsConditions,
+                                          subtitle: appStore.termsCondition,
+                                        ),
+                                      );
                                     }
                                   },
                               ),
@@ -323,45 +339,49 @@ class SignInScreenState extends State<SignInScreen> {
                               TextSpan(
                                 text: language.privacyPolicy,
                                 style: boldTextStyle(
-                                    color: primaryColor, size: 14),
+                                    color: primaryColor, size: 13),
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () {
                                     if (appStore.privacyPolicy != null &&
                                         appStore.privacyPolicy!.isNotEmpty) {
                                       launchScreen(
-                                          context,
-                                          TermsConditionScreen(
-                                              title: language.privacyPolicy,
-                                              subtitle: appStore.privacyPolicy),
-                                          pageRouteAnimation:
-                                              PageRouteAnimation.Slide);
-                                    } else {
-                                      toast(language.txtURLEmpty);
+                                        context,
+                                        TermsConditionScreen(
+                                          title: language.privacyPolicy,
+                                          subtitle: appStore.privacyPolicy,
+                                        ),
+                                      );
                                     }
                                   },
                               ),
                             ],
                           ),
-                          textAlign: TextAlign.left,
                         ),
-                      )
+                      ),
                     ],
                   ),
-                  SizedBox(height: 32),
+
+                  const SizedBox(height: 28),
+
+                  /// 🔴 LOGIN BUTTON
                   AppButtonWidget(
                     width: MediaQuery.of(context).size.width,
                     text: language.logIn,
-                    onTap: () async {
-                      logIn();
-                    },
+                    onTap: () => logIn(),
                   ),
-                  SizedBox(height: 16),
+
+                  const SizedBox(height: 20),
+
+                  /// SOCIAL LOGIN (UNCHANGED)
                   socialWidget(),
-                  SizedBox(height: 16),
+
+                  const SizedBox(height: 24),
                 ],
               ),
             ),
           ),
+
+          /// LOADER
           Observer(
             builder: (context) {
               return Visibility(
@@ -372,32 +392,30 @@ class SignInScreenState extends State<SignInScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(language.donHaveAnAccount, style: primaryTextStyle()),
-                SizedBox(width: 8),
-                inkWellWidget(
-                  onTap: () {
-                    hideKeyboard(context);
-                    launchScreen(
-                        context,
-                        SignUpScreen(
-                            privacyPolicyUrl: appStore.privacyPolicy,
-                            termsConditionUrl: appStore.termsCondition));
-                  },
-                  child: Text(language.signUp, style: boldTextStyle(size: 18)),
-                ),
-              ],
+
+      /// BOTTOM SIGNUP
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(language.donHaveAnAccount, style: primaryTextStyle()),
+            const SizedBox(width: 8),
+            inkWellWidget(
+              onTap: () {
+                hideKeyboard(context);
+                launchScreen(
+                  context,
+                  SignUpScreen(
+                    privacyPolicyUrl: appStore.privacyPolicy,
+                    termsConditionUrl: appStore.termsCondition,
+                  ),
+                );
+              },
+              child: Text(language.signUp, style: boldTextStyle(size: 18)),
             ),
-          ),
-          SizedBox(height: 16),
-        ],
+          ],
+        ),
       ),
     );
   }

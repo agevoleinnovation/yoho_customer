@@ -60,7 +60,8 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
       "status": CANCELED,
       "reason": reason,
     };
-    await rideRequestUpdate(request: req, rideId: widget.rideRequest!.id).then((value) async {
+    await rideRequestUpdate(request: req, rideId: widget.rideRequest!.id)
+        .then((value) async {
       toast(value.message);
       chatMessageService.justDeleteChat(
         senderId: sharedPref.getString(UID).validate(),
@@ -89,7 +90,9 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
               alignment: Alignment.center,
               height: 5,
               width: 70,
-              decoration: BoxDecoration(color: primaryColor, borderRadius: BorderRadius.circular(defaultRadius)),
+              decoration: BoxDecoration(
+                  color: primaryColor,
+                  borderRadius: BorderRadius.circular(defaultRadius)),
             ),
           ),
           SizedBox(height: 12),
@@ -97,7 +100,8 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
             alignment: Alignment.topLeft,
             child: Container(
               padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-              decoration: BoxDecoration(color: primaryColor, borderRadius: radius()),
+              decoration:
+                  BoxDecoration(color: primaryColor, borderRadius: radius()),
               child: InkWell(
                 onTap: () {},
                 child: Row(
@@ -105,14 +109,18 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     ImageIcon(
-                      AssetImage(statusTypeIcon(type: widget.rideRequest!.status.validate())),
+                      AssetImage(statusTypeIcon(
+                          type: widget.rideRequest!.status.validate())),
                       color: Colors.white,
                       size: 18,
                     ),
                     SizedBox(
                       width: 4,
                     ),
-                    Text(statusName(status: widget.rideRequest!.status.validate()), style: boldTextStyle(color: Colors.white)),
+                    Text(
+                        statusName(
+                            status: widget.rideRequest!.status.validate()),
+                        style: boldTextStyle(color: Colors.white)),
                   ],
                 ),
               ),
@@ -126,25 +134,37 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(widget.driverData!.driverService!.name.validate(), style: boldTextStyle()),
+                    Text(widget.driverData!.driverService!.name.validate(),
+                        style: boldTextStyle()),
                     SizedBox(height: 2),
                     Row(
                       children: [
-                        Text(language.lblCarNumberPlate, style: secondaryTextStyle()),
-                        Text('(${widget.driverData!.userDetail!.carPlateNumber.validate()})', style: secondaryTextStyle()),
+                        Text(language.lblCarNumberPlate,
+                            style: secondaryTextStyle()),
+                        Text(
+                          ' (${widget.driverData!.userDetail!.carPlateNumber.validate()})',
+                          style: secondaryTextStyle(
+                            weight: FontWeight.w500,
+                          ),
+                        ),
                       ],
                     ),
                   ],
                 ),
               ),
-              Visibility(
-                visible: widget.rideRequest!.status != IN_PROGRESS && widget.rideRequest!.status != COMPLETED,
-                child: Container(
-                  padding: EdgeInsets.all(8),
-                  decoration: BoxDecoration(border: Border.all(color: dividerColor), borderRadius: radius(defaultRadius)),
-                  child: Text('${language.otp} ${widget.rideRequest!.otp ?? ''}', style: boldTextStyle()),
-                ),
-              ),
+              // Visibility(
+              //   visible: widget.rideRequest!.status != IN_PROGRESS &&
+              //       widget.rideRequest!.status != COMPLETED,
+              //   child: Container(
+              //     padding: EdgeInsets.all(8),
+              //     decoration: BoxDecoration(
+              //         border: Border.all(color: dividerColor),
+              //         borderRadius: radius(defaultRadius)),
+              //     child: Text(
+              //         '${language.otp} ${widget.rideRequest!.otp ?? ''}',
+              //         style: boldTextStyle()),
+              //   ),
+              // ),
             ],
           ),
           SizedBox(height: 12),
@@ -153,7 +173,11 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(defaultRadius),
-                child: commonCachedNetworkImage(widget.driverData!.profileImage.validate(), fit: BoxFit.cover, height: 40, width: 40),
+                child: commonCachedNetworkImage(
+                    widget.driverData!.profileImage.validate(),
+                    fit: BoxFit.cover,
+                    height: 40,
+                    width: 40),
               ),
               SizedBox(width: 8),
               Expanded(
@@ -161,36 +185,45 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('${widget.driverData!.firstName.validate()} ${widget.driverData!.lastName.validate()}', style: boldTextStyle()),
-                    SizedBox(height: 2),
-                    Text('${widget.driverData!.email.validate()}', style: secondaryTextStyle()),
+                    Text(
+                        '${widget.driverData!.firstName.validate()} ${widget.driverData!.lastName.validate()}',
+                        style: boldTextStyle()),
+                    // SizedBox(height: 2),
+                    // Text('${widget.driverData!.email.validate()}',
+                    //     style: secondaryTextStyle()),
                   ],
                 ),
               ),
-              inkWellWidget(
-                onTap: () {
-                  showDialog(
-                    context: context,
-                    builder: (_) {
-                      return AlertDialog(
-                        contentPadding: EdgeInsets.all(0),
-                        content: AlertScreen(rideId: widget.rideRequest!.id, regionId: widget.rideRequest!.regionId),
-                      );
-                    },
-                  );
-                },
-                child: chatCallWidget(Icons.sos),
-              ),
-              SizedBox(width: 8),
+              // inkWellWidget(
+              //   onTap: () {
+              //     showDialog(
+              //       context: context,
+              //       builder: (_) {
+              //         return AlertDialog(
+              //           contentPadding: EdgeInsets.all(0),
+              //           content: AlertScreen(rideId: widget.rideRequest!.id, regionId: widget.rideRequest!.regionId),
+              //         );
+              //       },
+              //     );
+              //   },
+              //   child: chatCallWidget(Icons.sos),
+              // ),
+              // SizedBox(width: 8),
               Visibility(
                 visible: userData != null,
                 child: inkWellWidget(
                   onTap: () async {
-                    if (userData == null || (userData != null && userData!.uid == null)) {
+                    if (userData == null ||
+                        (userData != null && userData!.uid == null)) {
                       init();
                       return;
                     }
-                    launchScreen(context, ChatScreen(userData: userData, ride_id: widget.rideRequest!.id!), pageRouteAnimation: PageRouteAnimation.SlideBottomTop);
+                    launchScreen(
+                        context,
+                        ChatScreen(
+                            userData: userData,
+                            ride_id: widget.rideRequest!.id!),
+                        pageRouteAnimation: PageRouteAnimation.SlideBottomTop);
                   },
                   child: chatCallWidget(Icons.chat_bubble_outline, chat: true),
                 ),
@@ -198,7 +231,9 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
               SizedBox(width: 8),
               inkWellWidget(
                 onTap: () {
-                  launchUrl(Uri.parse('tel:${widget.driverData!.contactNumber}'), mode: LaunchMode.externalApplication);
+                  launchUrl(
+                      Uri.parse('tel:${widget.driverData!.contactNumber}'),
+                      mode: LaunchMode.externalApplication);
                 },
                 child: chatCallWidget(Icons.call),
               ),
@@ -212,7 +247,11 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
                 children: [
                   Icon(Icons.near_me, color: Colors.green, size: 18),
                   SizedBox(width: 8),
-                  Expanded(child: Text(widget.rideRequest!.startAddress ?? ''.validate(), style: primaryTextStyle(size: 14), maxLines: 2)),
+                  Expanded(
+                      child: Text(
+                          widget.rideRequest!.startAddress ?? ''.validate(),
+                          style: primaryTextStyle(size: 14),
+                          maxLines: 2)),
                 ],
               ),
               Row(
@@ -234,10 +273,13 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
                 children: [
                   Icon(Icons.location_on, color: Colors.red, size: 18),
                   SizedBox(width: 8),
-                  Expanded(child: Text(widget.rideRequest!.endAddress ?? '', style: primaryTextStyle(size: 14), maxLines: 2)),
+                  Expanded(
+                      child: Text(widget.rideRequest!.endAddress ?? '',
+                          style: primaryTextStyle(size: 14), maxLines: 2)),
                 ],
               ),
-              if (widget.rideRequest!.multiDropLocation != null && widget.rideRequest!.multiDropLocation!.isNotEmpty)
+              if (widget.rideRequest!.multiDropLocation != null &&
+                  widget.rideRequest!.multiDropLocation!.isNotEmpty)
                 Row(
                   children: [
                     SizedBox(width: 8),
@@ -253,13 +295,16 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
                     ),
                   ],
                 ),
-              if (widget.rideRequest!.multiDropLocation != null && widget.rideRequest!.multiDropLocation!.isNotEmpty)
+              if (widget.rideRequest!.multiDropLocation != null &&
+                  widget.rideRequest!.multiDropLocation!.isNotEmpty)
                 AppButtonWidget(
                   textColor: primaryColor,
                   color: Colors.white,
                   padding: EdgeInsets.symmetric(horizontal: 8, vertical: 0),
                   height: 30,
-                  shapeBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(defaultRadius), side: BorderSide(color: primaryColor)),
+                  shapeBorder: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(defaultRadius),
+                      side: BorderSide(color: primaryColor)),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -287,13 +332,16 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
             ],
           ),
           SizedBox(height: 16),
-          if (widget.rideRequest!.status != IN_PROGRESS && widget.rideRequest!.status != COMPLETED)
+          if (widget.rideRequest!.status != IN_PROGRESS &&
+              widget.rideRequest!.status != COMPLETED)
             AppButtonWidget(
                 width: MediaQuery.of(context).size.width,
                 text: language.cancel,
                 textColor: primaryColor,
                 color: Colors.white,
-                shapeBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(defaultRadius), side: BorderSide(color: primaryColor)),
+                shapeBorder: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(defaultRadius),
+                    side: BorderSide(color: primaryColor)),
                 onTap: () {
                   showModalBottomSheet(
                       context: context,
@@ -323,14 +371,27 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
         children: [
           Container(
             padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(border: Border.all(color: dividerColor), color: appStore.isDarkMode ? scaffoldColorDark : scaffoldColorLight, borderRadius: BorderRadius.circular(defaultRadius)),
+            decoration: BoxDecoration(
+                border: Border.all(color: dividerColor),
+                color: appStore.isDarkMode
+                    ? scaffoldColorDark
+                    : scaffoldColorLight,
+                borderRadius: BorderRadius.circular(defaultRadius)),
             child: Icon(icon, size: 18, color: primaryColor),
           ),
           StreamBuilder<int>(
-              stream: chatMessageService.getUnReadCount(senderId: "${sharedPref.getString(UID)}", receiverId: widget.driverData!.uid.toString()),
+              stream: chatMessageService.getUnReadCount(
+                  senderId: "${sharedPref.getString(UID)}",
+                  receiverId: widget.driverData!.uid.toString()),
               builder: (context, snapshot) {
-                if (snapshot.hasData && snapshot.data != null && snapshot.data! > 0) {
-                  return Positioned(top: -2, right: 0, child: Lottie.asset(messageDetect, width: 18, height: 18, fit: BoxFit.cover));
+                if (snapshot.hasData &&
+                    snapshot.data != null &&
+                    snapshot.data! > 0) {
+                  return Positioned(
+                      top: -2,
+                      right: 0,
+                      child: Lottie.asset(messageDetect,
+                          width: 18, height: 18, fit: BoxFit.cover));
                 }
                 return SizedBox();
               })
@@ -339,14 +400,18 @@ class RideAcceptWidgetState extends State<RideAcceptWidget> {
     } else {
       return Container(
         padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(border: Border.all(color: dividerColor), color: appStore.isDarkMode ? scaffoldColorDark : scaffoldColorLight, borderRadius: BorderRadius.circular(defaultRadius)),
+        decoration: BoxDecoration(
+            border: Border.all(color: dividerColor),
+            color: appStore.isDarkMode ? scaffoldColorDark : scaffoldColorLight,
+            borderRadius: BorderRadius.circular(defaultRadius)),
         child: Icon(icon, size: 18, color: primaryColor),
       );
     }
   }
 }
 
-void showOnlyDropLocationsDialog(BuildContext context, List<String> dropLocations) {
+void showOnlyDropLocationsDialog(
+    BuildContext context, List<String> dropLocations) {
   showDialog(
     context: context,
     builder: (BuildContext context) {
@@ -367,7 +432,11 @@ void showOnlyDropLocationsDialog(BuildContext context, List<String> dropLocation
                     children: [
                       Icon(Icons.location_on, color: Colors.green, size: 18),
                       SizedBox(width: 8),
-                      Expanded(child: Text(location ?? ''.validate(), style: primaryTextStyle(size: 14), overflow: TextOverflow.ellipsis, maxLines: 2)),
+                      Expanded(
+                          child: Text(location ?? ''.validate(),
+                              style: primaryTextStyle(size: 14),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 2)),
                     ],
                   ),
                   Divider(

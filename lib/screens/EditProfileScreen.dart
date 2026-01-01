@@ -4,6 +4,7 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:taxi_booking/screens/DashBoardVehicles.dart';
 
 import '../../main.dart';
 import '../../utils/Common.dart';
@@ -63,7 +64,8 @@ class EditProfileScreenState extends State<EditProfileScreen> {
       addressController.text = value.data!.address.validate();
       contactNumberController.text = value.data!.contactNumber.validate();
       if (value.data!.country_code != null) {
-        contactNumberController.text = value.data!.country_code.validate() + value.data!.contactNumber.validate();
+        contactNumberController.text = value.data!.country_code.validate() +
+            value.data!.contactNumber.validate();
       }
       appStore.setUserEmail(value.data!.email.validate());
       appStore.setUserName(value.data!.username.validate());
@@ -74,7 +76,8 @@ class EditProfileScreenState extends State<EditProfileScreen> {
       sharedPref.setString(USER_EMAIL, value.data!.email.validate());
       sharedPref.setString(FIRST_NAME, value.data!.firstName.validate());
       sharedPref.setString(LAST_NAME, value.data!.lastName.validate());
-      sharedPref.setString(USER_PROFILE_PHOTO, value.data!.profileImage.validate());
+      sharedPref.setString(
+          USER_PROFILE_PHOTO, value.data!.profileImage.validate());
 
       appStore.setLoading(false);
       setState(() {});
@@ -89,15 +92,24 @@ class EditProfileScreenState extends State<EditProfileScreen> {
       return Center(
         child: ClipRRect(
           borderRadius: BorderRadius.circular(100),
-          child: Image.file(File(imageProfile!.path), height: 100, width: 100, fit: BoxFit.cover, alignment: Alignment.center),
+          child: Image.file(File(imageProfile!.path),
+              height: 100,
+              width: 100,
+              fit: BoxFit.cover,
+              alignment: Alignment.center),
         ),
       );
     } else {
-      if (sharedPref.getString(USER_PROFILE_PHOTO) != null && sharedPref.getString(USER_PROFILE_PHOTO)!.isNotEmpty) {
+      if (sharedPref.getString(USER_PROFILE_PHOTO) != null &&
+          sharedPref.getString(USER_PROFILE_PHOTO)!.isNotEmpty) {
         return Center(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(100),
-            child: commonCachedNetworkImage(sharedPref.getString(USER_PROFILE_PHOTO).validate(), fit: BoxFit.cover, height: 100, width: 100),
+            child: commonCachedNetworkImage(
+                sharedPref.getString(USER_PROFILE_PHOTO).validate(),
+                fit: BoxFit.cover,
+                height: 100,
+                width: 100),
           ),
         );
       } else {
@@ -106,7 +118,10 @@ class EditProfileScreenState extends State<EditProfileScreen> {
             padding: EdgeInsets.only(left: 4, bottom: 4),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(100),
-              child: commonCachedNetworkImage(sharedPref.getString(USER_PROFILE_PHOTO).validate(), height: 90, width: 90),
+              child: commonCachedNetworkImage(
+                  sharedPref.getString(USER_PROFILE_PHOTO).validate(),
+                  height: 90,
+                  width: 90),
             ),
           ),
         );
@@ -122,7 +137,9 @@ class EditProfileScreenState extends State<EditProfileScreen> {
       await updateProfile(
         uid: sharedPref.getString(UID).toString(),
         file: imageProfile != null ? File(imageProfile!.path.validate()) : null,
-        contactNumber: widget.isGoogle == true ? '$countryCode${contactNumberController.text.trim()}' : contactNumberController.text.trim(),
+        contactNumber: widget.isGoogle == true
+            ? '$countryCode${contactNumberController.text.trim()}'
+            : contactNumberController.text.trim(),
         address: addressController.text.trim(),
         firstName: firstNameController.text.trim(),
         lastName: lastNameController.text.trim(),
@@ -131,7 +148,8 @@ class EditProfileScreenState extends State<EditProfileScreen> {
         appStore.setLoading(false);
         toast(language.profileUpdateMsg);
         if (widget.isGoogle == true) {
-          launchScreen(context, DashBoardScreen(), isNewTask: true, pageRouteAnimation: PageRouteAnimation.Slide);
+          launchScreen(context, DashboardVehicles(),
+              isNewTask: true, pageRouteAnimation: PageRouteAnimation.Slide);
         } else {
           // Navigator.pop(context);
         }
@@ -151,7 +169,8 @@ class EditProfileScreenState extends State<EditProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(language.editProfile, style: boldTextStyle(color: appTextPrimaryColorWhite)),
+        title: Text(language.editProfile,
+            style: boldTextStyle(color: appTextPrimaryColorWhite)),
       ),
       body: Stack(
         children: [
@@ -172,7 +191,9 @@ class EditProfileScreenState extends State<EditProfileScreen> {
                             margin: EdgeInsets.only(top: 60, left: 80),
                             height: 35,
                             width: 35,
-                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(30), color: primaryColor),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(30),
+                                color: primaryColor),
                             child: IconButton(
                               onPressed: () {
                                 showDialog(
@@ -181,19 +202,26 @@ class EditProfileScreenState extends State<EditProfileScreen> {
                                     return ImageSourceDialog(
                                       onCamera: () async {
                                         Navigator.pop(context);
-                                        imageProfile = await ImagePicker().pickImage(source: ImageSource.camera, imageQuality: 100);
+                                        imageProfile = await ImagePicker()
+                                            .pickImage(
+                                                source: ImageSource.camera,
+                                                imageQuality: 100);
                                         setState(() {});
                                       },
                                       onGallery: () async {
                                         Navigator.pop(context);
-                                        imageProfile = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 100);
+                                        imageProfile = await ImagePicker()
+                                            .pickImage(
+                                                source: ImageSource.gallery,
+                                                imageQuality: 100);
                                         setState(() {});
                                       },
                                     );
                                   },
                                 );
                               },
-                              icon: Icon(Icons.edit, color: Colors.white, size: 20),
+                              icon: Icon(Icons.edit,
+                                  color: Colors.white, size: 20),
                             ),
                           ),
                         )
@@ -211,8 +239,11 @@ class EditProfileScreenState extends State<EditProfileScreen> {
                       toast(language.notChangeEmail);
                     },
                   ),
-                  if (sharedPref.getString(LOGIN_TYPE) != 'mobile' && sharedPref.getString(LOGIN_TYPE) != null) SizedBox(height: 16),
-                  if (sharedPref.getString(LOGIN_TYPE) != 'mobile' && sharedPref.getString(LOGIN_TYPE) != null)
+                  if (sharedPref.getString(LOGIN_TYPE) != 'mobile' &&
+                      sharedPref.getString(LOGIN_TYPE) != null)
+                    SizedBox(height: 16),
+                  if (sharedPref.getString(LOGIN_TYPE) != 'mobile' &&
+                      sharedPref.getString(LOGIN_TYPE) != null)
                     AppTextField(
                       readOnly: true,
                       isValidationRequired: false,
@@ -220,7 +251,8 @@ class EditProfileScreenState extends State<EditProfileScreen> {
                       textFieldType: TextFieldType.USERNAME,
                       focus: userNameFocus,
                       nextFocus: firstnameFocus,
-                      decoration: inputDecoration(context, label: language.userName),
+                      decoration:
+                          inputDecoration(context, label: language.userName),
                       onTap: () {
                         toast(language.notChangeUsername);
                       },
@@ -231,7 +263,8 @@ class EditProfileScreenState extends State<EditProfileScreen> {
                     textFieldType: TextFieldType.NAME,
                     focus: firstnameFocus,
                     nextFocus: lastnameFocus,
-                    decoration: inputDecoration(context, label: language.firstName),
+                    decoration:
+                        inputDecoration(context, label: language.firstName),
                     errorThisFieldRequired: language.thisFieldRequired,
                   ),
                   SizedBox(height: 16),
@@ -240,7 +273,8 @@ class EditProfileScreenState extends State<EditProfileScreen> {
                     textFieldType: TextFieldType.NAME,
                     focus: lastnameFocus,
                     nextFocus: contactFocus,
-                    decoration: inputDecoration(context, label: language.lastName),
+                    decoration:
+                        inputDecoration(context, label: language.lastName),
                     errorThisFieldRequired: language.thisFieldRequired,
                   ),
                   SizedBox(height: 16),
@@ -261,20 +295,29 @@ class EditProfileScreenState extends State<EditProfileScreen> {
                                     padding: EdgeInsets.zero,
                                     initialSelection: countryCode,
                                     showCountryOnly: false,
-                                    dialogSize: Size(MediaQuery.of(context).size.width - 60, MediaQuery.of(context).size.height * 0.6),
+                                    dialogSize: Size(
+                                        MediaQuery.of(context).size.width - 60,
+                                        MediaQuery.of(context).size.height *
+                                            0.6),
                                     showFlag: true,
                                     showFlagDialog: true,
                                     showOnlyCountryWhenClosed: false,
                                     alignLeft: false,
                                     textStyle: primaryTextStyle(),
-                                    dialogBackgroundColor: Theme.of(context).cardColor,
+                                    dialogBackgroundColor:
+                                        Theme.of(context).cardColor,
                                     barrierColor: Colors.black12,
                                     dialogTextStyle: primaryTextStyle(),
                                     searchDecoration: InputDecoration(
                                       focusColor: primaryColor,
                                       iconColor: Theme.of(context).dividerColor,
-                                      enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: Theme.of(context).dividerColor)),
-                                      focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: primaryColor)),
+                                      enabledBorder: UnderlineInputBorder(
+                                          borderSide: BorderSide(
+                                              color: Theme.of(context)
+                                                  .dividerColor)),
+                                      focusedBorder: UnderlineInputBorder(
+                                          borderSide:
+                                              BorderSide(color: primaryColor)),
                                     ),
                                     searchStyle: primaryTextStyle(),
                                     onInit: (c) {
@@ -284,13 +327,15 @@ class EditProfileScreenState extends State<EditProfileScreen> {
                                       countryCode = c.dialCode!;
                                     },
                                   ),
-                                  VerticalDivider(color: Colors.grey.withOpacity(0.5)),
+                                  VerticalDivider(
+                                      color: Colors.grey.withOpacity(0.5)),
                                 ],
                               ),
                             ),
                           ),
                           validator: (value) {
-                            if (value!.trim().isEmpty) return errorThisFieldRequired;
+                            if (value!.trim().isEmpty)
+                              return errorThisFieldRequired;
                             return null;
                           },
                         )
@@ -300,13 +345,17 @@ class EditProfileScreenState extends State<EditProfileScreen> {
                           focus: contactFocus,
                           nextFocus: addressFocus,
                           isValidationRequired: true,
-                          readOnly: sharedPref.getString(LOGIN_TYPE) == LoginTypeGoogle ? false : true,
+                          readOnly: sharedPref.getString(LOGIN_TYPE) ==
+                                  LoginTypeGoogle
+                              ? false
+                              : true,
                           decoration: inputDecoration(
                             context,
                             label: language.phoneNumber,
                           ),
                           onTap: () {
-                            if (sharedPref.getString(LOGIN_TYPE) != LoginTypeGoogle) {
+                            if (sharedPref.getString(LOGIN_TYPE) !=
+                                LoginTypeGoogle) {
                               toast(language.youCannotChangePhoneNumber);
                             }
                           },
@@ -318,7 +367,8 @@ class EditProfileScreenState extends State<EditProfileScreen> {
                     textFieldType: TextFieldType.ADDRESS,
                     textInputAction: TextInputAction.newline,
                     maxLength: 300,
-                    decoration: inputDecoration(context, label: language.address, counterText: ''),
+                    decoration: inputDecoration(context,
+                        label: language.address, counterText: ''),
                   ),
                 ],
               ),

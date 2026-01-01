@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:taxi_booking/components/drawer_component.dart';
 import 'package:taxi_booking/screens/DashBoardVehicles.dart';
 import 'package:taxi_booking/screens/EditProfileScreen.dart';
 import 'package:taxi_booking/screens/RideListScreen.dart';
@@ -56,7 +57,7 @@ class HomeView extends ConsumerWidget {
                   DashboardVehicles(),
                   RideListScreen(),
                   WalletScreen(),
-                  EditProfileScreen(),
+                  DrawerComponent(),
                 ],
               ),
             ),

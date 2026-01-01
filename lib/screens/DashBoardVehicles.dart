@@ -1,316 +1,21 @@
-// import 'dart:developer';
-
-// import 'package:flutter/material.dart';
-// import 'package:flutter_svg/svg.dart';
-// import 'package:fluttertoast/fluttertoast.dart';
-// import 'package:geolocator/geolocator.dart';
-// import 'package:geocoding/geocoding.dart';
-// import 'package:google_maps_flutter/google_maps_flutter.dart';
-// import 'package:taxi_booking/main.dart';
-// import 'package:taxi_booking/screens/DashBoardScreen.dart';
-// import 'package:taxi_booking/utils/Colors.dart';
-// import 'package:taxi_booking/utils/Common.dart';
-// import 'package:taxi_booking/utils/Constants.dart';
-// import 'package:taxi_booking/utils/Extensions/app_common.dart';
-// import 'package:taxi_booking/utils/Extensions/dataTypeExtensions.dart';
-
-// class DashboardVehicles extends StatefulWidget {
-//   DashboardVehicles({super.key});
-
-//   @override
-//   State<DashboardVehicles> createState() => _DashboardVehiclesState();
-// }
-
-// class _DashboardVehiclesState extends State<DashboardVehicles> {
-//   final List<Map<String, String>> vehicleOptionsEN = [
-//     {
-//       "image": "assets/images/Bicycle.png",
-//       "label": "Bicycle",
-//     },
-//     {
-//       "image": "assets/images/2_wheeler.png",
-//       "label": "2-Wheeler",
-//     },
-//     {
-//       "image": "assets/images/3_wheeler.png",
-//       "label": "3-Wheeler",
-//     },
-//     {
-//       "image": "assets/images/4_wheeler1.png",
-//       "label": "4-Wheeler",
-//     },
-//   ];
-
-//   String selectedLanguageCode = 'en';
-//   String sourceLocationTitle = ''; // Initialize sourceLocationTitle
-//   LatLng? sourceLocation; // To store the current location
-
-//   @override
-//   void initState() {
-//     super.initState();
-//     // Fetch current location after widget is built
-//     afterBuildCreated(() {
-//       getCurrentUserLocation();
-//     });
-//   }
-
-//   Future<void> getCurrentUserLocation() async {
-//     // Check location permission
-//     LocationPermission permission = await Geolocator.checkPermission();
-//     if (permission == LocationPermission.denied ||
-//         permission == LocationPermission.deniedForever) {
-//       permission = await Geolocator.requestPermission();
-//       if (permission == LocationPermission.denied ||
-//           permission == LocationPermission.deniedForever) {
-//         // Redirect to a permission screen or show a message
-//         toast("Location permission denied. Please enable location services.");
-//         return;
-//       }
-//     }
-
-//     try {
-//       // Get current position
-//       final geoPosition = await Geolocator.getCurrentPosition(
-//         timeLimit: Duration(seconds: 30),
-//         desiredAccuracy: LocationAccuracy.high,
-//       );
-
-//       sourceLocation = LatLng(geoPosition.latitude, geoPosition.longitude);
-
-//       // Get placemark from coordinates
-//       List<Placemark>? placemarks = await placemarkFromCoordinates(
-//         geoPosition.latitude,
-//         geoPosition.longitude,
-//       );
-
-//       // Set country in shared preferences
-//       sharedPref.setString(COUNTRY,
-//           placemarks[0].isoCountryCode!.validate(value: defaultCountry));
-
-//       Placemark place = placemarks[0];
-//       if (place != null) {
-//         sourceLocationTitle =
-//             "${place.name != null ? place.name : place.subThoroughfare}, ${place.subLocality}, ${place.locality}, ${place.administrativeArea} ${place.postalCode}, ${place.country}";
-//       }
-
-//       setState(() {});
-//     } catch (e) {
-//       log("Error fetching location: $e");
-//       toast("Unable to fetch location. Please try again.");
-//     }
-//   }
-
-//   @override
-//   void didChangeDependencies() {
-//     super.didChangeDependencies();
-//     setState(() {});
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     double screenWidth = MediaQuery.of(context).size.width;
-//     DateTime? lastPressed;
-
-//     return WillPopScope(
-//       onWillPop: () async {
-//         final now = DateTime.now();
-
-//         if (lastPressed == null ||
-//             now.difference(lastPressed!) > Duration(seconds: 2)) {
-//           setState(() {
-//             lastPressed = now;
-//           });
-//           Fluttertoast.showToast(
-//             msg: "Press again to exit",
-//             toastLength: Toast.LENGTH_SHORT,
-//             gravity: ToastGravity.BOTTOM,
-//           );
-//           return false;
-//         }
-//         return true;
-//       },
-//       child: Scaffold(
-//         backgroundColor: white,
-//         body: Column(
-//           children: [
-//             Container(
-//               height: MediaQuery.of(context).size.height * 0.15,
-//               color: white,
-//               child: Stack(
-//                 children: [
-//                   Container(
-//                     width: double.infinity,
-//                     height: MediaQuery.of(context).size.height * 0.08,
-//                     decoration: BoxDecoration(
-//                       color: primaryColor,
-//                     ),
-//                   ),
-//                   Positioned(
-//                     left: 0,
-//                     right: 0,
-//                     top: MediaQuery.of(context).size.height * 0.05,
-//                     child: GestureDetector(
-//                       onTap: () {
-//                         launchScreen(context, DashBoardScreen());
-//                       },
-//                       child: Container(
-//                         padding: EdgeInsets.symmetric(
-//                             horizontal:
-//                                 MediaQuery.of(context).size.width * 0.02,
-//                             vertical:
-//                                 MediaQuery.of(context).size.height * 0.01),
-//                         margin: EdgeInsets.symmetric(
-//                             horizontal:
-//                                 MediaQuery.of(context).size.height * 0.02),
-//                         decoration: BoxDecoration(
-//                           color: borderColor,
-//                           borderRadius: BorderRadius.circular(15),
-//                         ),
-//                         child: Row(
-//                           children: [
-//                             Icon(Icons.location_pin),
-//                             SizedBox(
-//                               width: 5,
-//                             ),
-//                             Column(
-//                               crossAxisAlignment: CrossAxisAlignment.start,
-//                               children: [
-//                                 Text(
-//                                   'Pick Up From',
-//                                   textAlign: TextAlign.left,
-//                                   style: TextStyle(
-//                                     fontSize: 14,
-//                                     fontWeight: FontWeight.w500,
-//                                   ),
-//                                   maxLines: 1,
-//                                   overflow: TextOverflow.ellipsis,
-//                                 ),
-//                                 SizedBox(
-//                                   width:
-//                                       MediaQuery.of(context).size.width * 0.7,
-//                                   child: Text(
-//                                     sourceLocationTitle.isNotEmpty
-//                                         ? sourceLocationTitle
-//                                         : '',
-//                                     textAlign: TextAlign.left,
-//                                     style: TextStyle(
-//                                       fontSize: 14,
-//                                       fontWeight: FontWeight.w500,
-//                                     ),
-//                                     maxLines: 1,
-//                                     overflow: TextOverflow.ellipsis,
-//                                   ),
-//                                 ),
-//                               ],
-//                             ),
-//                           ],
-//                         ),
-//                       ),
-//                     ),
-//                   ),
-//                 ],
-//               ),
-//             ),
-//             Expanded(
-//               child: Padding(
-//                 padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.04),
-//                 child: Column(
-//                   crossAxisAlignment: CrossAxisAlignment.start,
-//                   children: [
-//                     SizedBox(height: 40),
-//                     Expanded(
-//                       child: GridView.builder(
-//                         physics: NeverScrollableScrollPhysics(),
-//                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-//                           crossAxisCount: 2,
-//                           crossAxisSpacing:
-//                               MediaQuery.of(context).size.width * 0.03,
-//                           mainAxisSpacing:
-//                               MediaQuery.of(context).size.height * 0.015,
-//                           childAspectRatio: 1.1,
-//                         ),
-//                         itemCount: vehicleOptionsEN.length,
-//                         itemBuilder: (context, index) {
-//                           return vehicleCard(
-//                             context,
-//                             vehicleOptionsEN[index]["image"]!,
-//                             vehicleOptionsEN[index]["label"]!,
-//                             () {
-//                               launchScreen(context, DashBoardScreen());
-//                             },
-//                           );
-//                         },
-//                       ),
-//                     ),
-//                   ],
-//                 ),
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-
-//   Widget vehicleCard(BuildContext context, String imagePath, String label,
-//       VoidCallback onTap) {
-//     return GestureDetector(
-//       onTap: onTap,
-//       child: Container(
-//         decoration: BoxDecoration(
-//           color: const Color.fromARGB(255, 251, 253, 251),
-//           borderRadius: BorderRadius.circular(10),
-//           boxShadow: [
-//             BoxShadow(
-//               color: primaryColor.withAlpha(100),
-//               offset: Offset(-1.5, 2),
-//               blurRadius: 1,
-//               spreadRadius: 0.3,
-//             ),
-//           ],
-//         ),
-//         child: Stack(
-//           children: [
-//             Positioned(
-//               bottom: 0,
-//               right: 0,
-//               child: ClipRRect(
-//                 borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
-//                 child: Image.asset(
-//                   imagePath,
-//                   height: MediaQuery.of(context).size.height * 0.1,
-//                   width: MediaQuery.of(context).size.width * 0.3,
-//                   fit: BoxFit.contain,
-//                 ),
-//               ),
-//             ),
-//             Padding(
-//               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
-//               child: Align(
-//                 alignment: Alignment.topLeft,
-//                 child: Text(
-//                   label,
-//                   textAlign: TextAlign.end,
-//                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-//                 ),
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
-
-import 'dart:developer';
+import 'dart:async';
+import 'dart:developer' as logPrint;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+// import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:html/parser.dart' as parser;
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:taxi_booking/helper/media_query_helper.dart';
 import 'package:taxi_booking/screens/DashBoardScreen.dart';
 import 'package:taxi_booking/utils/Colors.dart';
+import 'package:taxi_booking/utils/Constants.dart';
 import 'package:taxi_booking/utils/Extensions/app_common.dart';
+import 'package:video_player/video_player.dart';
+import 'package:shimmer/shimmer.dart';
 
 class DashboardVehicles extends StatefulWidget {
   const DashboardVehicles({Key? key}) : super(key: key);
@@ -322,61 +27,90 @@ class DashboardVehicles extends StatefulWidget {
 class _DashboardVehiclesState extends State<DashboardVehicles>
     with TickerProviderStateMixin {
   String sourceLocationTitle = '';
-  LatLng? sourceLocation;
+  // LatLng? sourceLocation;
+  late SharedPreferences sharedPref;
+  // GoogleMapController? mapController;
+  double cameraZoom = 17.0, cameraTilt = 0;
+  double cameraBearing = 30;
+  // List<Marker> markers = [];
+  // Set<Polyline> _polyLines = {};
 
-  late AnimationController _controller;
-  late Animation<double> _headerHeight;
-  late Animation<double> _logoX;
-  late Animation<double> _logoY;
-  late Animation<double> _redOpacity;
-  late Animation<double> _logoSize;
-  late Animation<Color?> _logoColor;
-  late Animation<BorderRadius?> _borderRadiusAnim;
+  late AnimationController _splashController;
+  late Animation<double> _splashSlide;
+  late Animation<double> _coverFade;
 
-  double expandedHeaderHeight = 0.35;
-  double collapsedHeaderHeight = 0.45;
+  late VideoPlayerController _videoController;
+
+  bool showVideoSplash = false; // 🔹 default false
+  bool isFirstTime = false;
+  late Future<List<String>> announcementsFuture;
 
   final List<Map<String, String>> vehicleOptionsEN = [
     {"image": "assets/images/Bicycle.png", "label": "Bicycle"},
-    {"image": "assets/images/2_wheeler.png", "label": "2-Wheeler"},
-    {"image": "assets/images/3_wheeler.png", "label": "3-Wheeler"},
-    {"image": "assets/images/4_wheeler1.png", "label": "4-Wheeler"},
+    {"image": "assets/images/2_wheeler.png", "label": "2 Wheeler"},
+    {"image": "assets/images/3_wheeler.png", "label": "3 Wheeler"},
+    {"image": "assets/images/4_wheeler1.png", "label": "Truck"},
   ];
+
+  Future<List<String>> fetchAnnouncements() async {
+    // Example: if you know there are 5 images
+    int totalImages = 2;
+
+    return List.generate(
+      totalImages,
+      (index) =>
+          "https://yohocore.brightindiaglobal.com/images/app_announcement/${index + 1}.jpeg",
+    );
+  }
 
   @override
   void initState() {
     super.initState();
+    _initPrefsAndSetup();
+    announcementsFuture = fetchAnnouncements();
+  }
 
-    _controller =
-        AnimationController(vsync: this, duration: const Duration(seconds: 3));
+  Future<void> _initPrefsAndSetup() async {
+    sharedPref = await SharedPreferences.getInstance();
+    isFirstTime = sharedPref.getBool("IS_FIRST_DASHBOARD_ANIM") ?? true;
+    logPrint.log('message$isFirstTime');
 
-    _headerHeight = Tween<double>(
-            begin: expandedHeaderHeight, end: collapsedHeaderHeight)
-        .animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    if (isFirstTime) {
+      /// Only first time → play animation
+      showVideoSplash = true;
+      logPrint.log('message$isFirstTime');
+      sharedPref.setBool("IS_FIRST_DASHBOARD_ANIM", false);
 
-    _logoX = Tween<double>(begin: 0.0, end: -1.0)
-        .animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+      _splashController = AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 500),
+      );
 
-    _logoY = Tween<double>(begin: 0.0, end: -1.0)
-        .animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+      _splashSlide = Tween<double>(begin: -1, end: -2.5).animate(
+        CurvedAnimation(parent: _splashController, curve: Curves.easeInOut),
+      );
 
-    _redOpacity = Tween<double>(begin: 1.0, end: 0.0).animate(_controller);
+      _coverFade = Tween<double>(begin: 1.0, end: 0.0).animate(
+        CurvedAnimation(parent: _splashController, curve: Curves.easeInOut),
+      );
 
-    _logoSize = Tween<double>(begin: 120.0, end: 40.0)
-        .animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+      _videoController = VideoPlayerController.asset("assets/videos/splash.mp4")
+        ..initialize().then((_) {
+          setState(() {});
+          _videoController.play();
+        });
 
-    // Logo color animation (white → primaryColor)
-    _logoColor = ColorTween(begin: Colors.white, end: primaryColor)
-        .animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
-
-    // Border radius animation (20 → 0)
-    _borderRadiusAnim = BorderRadiusTween(
-      begin: const BorderRadius.only(
-        bottomLeft: Radius.circular(70),
-        bottomRight: Radius.circular(70),
-      ), // start with radius
-      end: BorderRadius.zero, // end with no radius
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+      _videoController.addListener(() {
+        if (_videoController.value.position >=
+                _videoController.value.duration &&
+            showVideoSplash) {
+          _videoController.pause();
+          _splashController.forward().then((_) {
+            setState(() => showVideoSplash = false);
+          });
+        }
+      });
+    }
 
     _getCurrentUserLocation();
   }
@@ -397,7 +131,7 @@ class _DashboardVehiclesState extends State<DashboardVehicles>
       final pos = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.high);
 
-      sourceLocation = LatLng(pos.latitude, pos.longitude);
+      // sourceLocation = LatLng(pos.latitude, pos.longitude);
 
       List<Placemark> placemarks =
           await placemarkFromCoordinates(pos.latitude, pos.longitude);
@@ -405,11 +139,10 @@ class _DashboardVehiclesState extends State<DashboardVehicles>
       if (placemarks.isNotEmpty) {
         Placemark place = placemarks[0];
         sourceLocationTitle =
-            "${place.name ?? ''}, ${place.locality ?? ''}, ${place.administrativeArea ?? ''}";
+            "${place.name != null ? place.name : place.subThoroughfare}, ${place.subLocality}, ${place.locality}, ${place.administrativeArea} ${place.postalCode}, ${place.country}";
       }
 
       setState(() {});
-      _controller.forward(); // Start animation after location load
     } catch (e) {
       log("Location Error: $e");
     }
@@ -417,174 +150,321 @@ class _DashboardVehiclesState extends State<DashboardVehicles>
 
   @override
   void dispose() {
-    _controller.dispose();
+    if (isFirstTime) {
+      _splashController.dispose();
+      _videoController.dispose();
+    }
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    double h = MediaQuery.of(context).size.height;
+    double h = MediaQueryHelper.screenHeight(context);
+    double w = MediaQueryHelper.screenWidth(context);
+
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: transparent,
+      statusBarIconBrightness: Brightness.dark,
+      statusBarBrightness: Brightness.light,
+      // systemNavigationBarDividerColor: primaryColor,
+    ));
 
     return Scaffold(
-      body: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, _) {
-          return Stack(
-            children: [
-              Column(
+      backgroundColor: backgroundColor,
+      body: Stack(
+        children: [
+          // if (sourceLocation != null)
+          //   Container(
+          //     decoration: BoxDecoration(
+          //       border: Border(
+          //         top: BorderSide(
+          //           color: primaryColor,
+          //           width: 3,
+          //         ),
+          //       ),
+          //     ),
+          //     child: GoogleMap(
+          //       onMapCreated: (controller) {
+          //         mapController = controller;
+          //       },
+          //       compassEnabled: false,
+          //       myLocationButtonEnabled: false,
+          //       myLocationEnabled: true,
+          //       mapToolbarEnabled: false,
+          //       zoomControlsEnabled: false,
+          //       mapType: MapType.normal,
+          //       markers: markers.toSet(),
+          //       polylines: _polyLines,
+          //       initialCameraPosition: CameraPosition(
+          //         target: sourceLocation!,
+          //         zoom: cameraZoom,
+          //         tilt: cameraTilt,
+          //         bearing: cameraBearing,
+          //       ),
+          //     ),
+          //   ),
+
+          /// Cover fade (only if animating)
+          if (isFirstTime)
+            AnimatedBuilder(
+              animation: _coverFade,
+              builder: (context, _) {
+                return IgnorePointer(
+                  ignoring: _coverFade.value == 0,
+                  child: Opacity(
+                    opacity: _coverFade.value,
+                    child: Container(color: backgroundColor),
+                  ),
+                );
+              },
+            ),
+
+          Container(
+            color: backgroundColor,
+            child: SingleChildScrollView(
+              child: Column(
                 children: [
-                  // HEADER AREA
-                  ClipRRect(
-                    borderRadius: _borderRadiusAnim.value ?? BorderRadius.zero,
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: MediaQueryHelper.screenHeight(context) * 0.025,
+                      left: h * 0.02,
+                    ),
+                    child: Align(
+                      alignment: Alignment.topLeft,
+                      child: Image.asset(
+                        "assets/images/red-logo.png",
+                        height: w * 0.15,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: h * 0.04),
+                  GestureDetector(
+                    onTap: () {
+                      launchScreen(context, DashBoardScreen());
+                    },
                     child: Container(
-                      height: _headerHeight.value * h,
-                      child: Stack(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: w * 0.02,
+                        vertical: h * 0.01,
+                      ),
+                      margin: EdgeInsets.symmetric(horizontal: h * 0.02),
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: Color(0xFF7B7A7A),
+                          width: 0.5,
+                        ),
+                        color: white,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
                         children: [
-                          if (sourceLocation != null)
-                            Positioned.fill(
-                              child: GoogleMap(
-                                initialCameraPosition: CameraPosition(
-                                  target: sourceLocation!,
-                                  zoom: 14.5,
-                                ),
-                                myLocationEnabled: true,
-                              ),
-                            ),
-                          // Red background
-                          Opacity(
-                            opacity: _redOpacity.value,
-                            child: Container(
-                              color: primaryColor,
-                              width: double.infinity,
-                            ),
+                          Icon(
+                            Icons.location_on,
+                            size: 30,
+                            color: Color(0xFF01C811),
                           ),
-                          // Animated Logo with color transition
-                          Align(
-                            alignment: Alignment(_logoX.value, _logoY.value),
-                            child: ColorFiltered(
-                              colorFilter: ColorFilter.mode(
-                                  _logoColor.value ?? Colors.white,
-                                  BlendMode.srcIn),
-                              child: Image.asset(
-                                "assets/images/logo.png",
-                                height: _logoSize.value,
+                          SizedBox(width: w * 0.02),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Pick up From',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
-                            ),
+                              SizedBox(
+                                width: w * 0.7,
+                                child: Text(
+                                  sourceLocationTitle,
+                                  style: const TextStyle(fontSize: 11.5),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
                     ),
                   ),
-                  // CONTENT AREA
-                  Expanded(
-                    child: Container(
-                      color: backgroundColor,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 40),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text("Available Vehicles",
-                                style: TextStyle(
-                                    fontSize: 16, fontWeight: FontWeight.bold)),
-                            const SizedBox(height: 8),
-                            SizedBox(
-                              height: 150,
-                              child: ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                itemCount: vehicleOptionsEN.length,
-                                itemBuilder: (context, index) {
-                                  return vehicleCard(
-                                    context,
-                                    vehicleOptionsEN[index]["image"]!,
-                                    vehicleOptionsEN[index]["label"]!,
-                                    () {
-                                      launchScreen(context, DashBoardScreen());
-                                    },
-                                  );
-                                },
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            const Text("Announcements",
-                                style: TextStyle(
-                                    fontSize: 16, fontWeight: FontWeight.bold)),
-                            const SizedBox(height: 6),
-                            SizedBox(
-                              height: 100,
-                              child: ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                itemCount: 3,
-                                itemBuilder: (context, index) => Container(
-                                  margin: const EdgeInsets.only(right: 10),
-                                  width: 150,
-                                  decoration: BoxDecoration(
-                                    color: Colors.grey[300],
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-
-              // FLOATING PICKUP WIDGET
-              Positioned(
-                left: 0,
-                right: 0,
-                top: (_headerHeight.value * h) - 30,
-                child: GestureDetector(
-                  onTap: () {
-                    launchScreen(context, DashBoardScreen());
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                        horizontal: MediaQuery.of(context).size.width * 0.02,
-                        vertical: MediaQuery.of(context).size.height * 0.01),
-                    margin: EdgeInsets.symmetric(
-                        horizontal: MediaQuery.of(context).size.height * 0.02),
-                    decoration: BoxDecoration(
-                      color: white,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: Row(
+                  Container(
+                    color: backgroundColor,
+                    // padding: EdgeInsets.symmetric(vertical: h * 0.02),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.location_pin),
-                        SizedBox(
-                          width: 5,
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: w * 0.04),
+                          child: SizedBox(
+                            height: h * 0.16,
+                            child: GridView.builder(
+                              physics: const NeverScrollableScrollPhysics(),
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 4,
+                                childAspectRatio: 0.8,
+                                crossAxisSpacing: w * 0.015,
+                              ),
+                              itemCount: vehicleOptionsEN.length,
+                              itemBuilder: (context, index) {
+                                return vehicleCard(
+                                  context,
+                                  vehicleOptionsEN[index]["image"]!,
+                                  vehicleOptionsEN[index]["label"]!,
+                                  () {
+                                    launchScreen(context, DashBoardScreen());
+                                  },
+                                );
+                              },
+                            ),
+                          ),
                         ),
                         Column(
+                          mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              'Pick Up From',
-                              textAlign: TextAlign.left,
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                            SizedBox(height: h * 0.01),
+                            FutureBuilder<List<String>>(
+                              future: announcementsFuture,
+                              builder: (context, snapshot) {
+                                if (snapshot.connectionState ==
+                                    ConnectionState.waiting) {
+                                  // Show shimmer for whole section while fetching
+                                  return Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: w * 0.04),
+                                    child: Shimmer.fromColors(
+                                      baseColor: Colors.grey[300]!,
+                                      highlightColor: Colors.grey[100]!,
+                                      child: Container(
+                                        height: h * 0.15,
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey[300],
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                } else if (snapshot.hasError ||
+                                    !snapshot.hasData ||
+                                    snapshot.data!.isEmpty) {
+                                  return const SizedBox
+                                      .shrink(); // Hide section if no images
+                                }
+
+                                final announcements = snapshot.data!;
+
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: w * 0.04),
+                                      child: const Text(
+                                        "Offers & announcement",
+                                        style: TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(height: h * 0.005),
+                                    SizedBox(
+                                      height: h * 0.2,
+                                      child: ListView.builder(
+                                        scrollDirection: Axis.horizontal,
+                                        itemCount: announcements.length,
+                                        itemBuilder: (context, index) {
+                                          return Container(
+                                            margin: EdgeInsets.only(
+                                              left: (index == 0) ? w * 0.04 : 0,
+                                              right: (index ==
+                                                      announcements.length - 1)
+                                                  ? w * 0.04
+                                                  : w * 0.02,
+                                            ),
+                                            width: w * 0.8,
+                                            decoration: BoxDecoration(
+                                              border: Border.all(
+                                                color: Color(0xFF7B7A7A),
+                                                width: 0.5,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                            ),
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              child: Image.network(
+                                                announcements[index],
+                                                fit: BoxFit.cover,
+                                                loadingBuilder: (context, child,
+                                                    loadingProgress) {
+                                                  if (loadingProgress == null)
+                                                    return child;
+                                                  return Shimmer.fromColors(
+                                                    baseColor:
+                                                        Colors.grey[300]!,
+                                                    highlightColor:
+                                                        Colors.grey[100]!,
+                                                    child: Container(
+                                                        color:
+                                                            Colors.grey[300]),
+                                                  );
+                                                },
+                                                errorBuilder: (context, error,
+                                                    stackTrace) {
+                                                  return Container();
+                                                },
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
                             ),
-                            SizedBox(
-                              width: MediaQuery.of(context).size.width * 0.7,
-                              child: Text(
-                                sourceLocationTitle.isNotEmpty
-                                    ? sourceLocationTitle
-                                    : '',
-                                textAlign: TextAlign.left,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
+                            SizedBox(height: h * 0.05),
+                            Padding(
+                              padding:
+                                  EdgeInsets.symmetric(horizontal: w * 0.04),
+                              child: Center(
+                                child: Column(
+                                  children: [
+                                    // Image.asset(
+                                    //   'assets/images/red-logo.png',
+                                    //   fit: BoxFit.contain,
+                                    //   height: h * 0.08,
+                                    //   color: Color(0xFFB5B5B5),
+                                    // ),
+                                    // Text(
+                                    //   "Proudly developed in Surat and made for Surties",
+                                    //   textAlign: TextAlign.center,
+                                    //   style: TextStyle(
+                                    //     fontSize: 12.5,
+                                    //     color: Color(0xFFB5B5B5),
+                                    //     fontWeight: FontWeight.normal,
+                                    //   ),
+                                    // ),
+                                    Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        "Delivery?\nAb aur bhi simple hai!",
+                                        textAlign: TextAlign.left,
+                                        style: TextStyle(
+                                          fontSize: 30,
+                                          color: Color(0xFF7B7A7A),
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
                           ],
@@ -592,36 +472,87 @@ class _DashboardVehiclesState extends State<DashboardVehicles>
                       ],
                     ),
                   ),
-                ),
+                ],
               ),
-            ],
-          );
-        },
+            ),
+          ),
+
+          /// Video splash (first time only)
+          if (showVideoSplash)
+            AnimatedBuilder(
+              animation: _splashController,
+              builder: (context, child) {
+                return Align(
+                  alignment: Alignment(-5, _splashSlide.value),
+                  child: Container(
+                    height: w * 0.56,
+                    width: w,
+                    decoration: BoxDecoration(
+                      color: primaryColor,
+                      borderRadius: const BorderRadius.only(
+                        bottomLeft: Radius.circular(40),
+                        bottomRight: Radius.circular(40),
+                      ),
+                    ),
+                    child: _videoController.value.isInitialized
+                        ? ClipRRect(
+                            borderRadius: const BorderRadius.only(
+                              bottomLeft: Radius.circular(40),
+                              bottomRight: Radius.circular(40),
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                vertical: w * 0.2,
+                                horizontal: w * 0.3,
+                              ),
+                              child: SizedBox(
+                                child: VideoPlayer(_videoController),
+                              ),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                );
+              },
+            ),
+
+          /// Bottom content
+          /// Pickup box
+        ],
       ),
     );
   }
 
   Widget vehicleCard(BuildContext context, String imagePath, String label,
       VoidCallback onTap) {
+    double w = MediaQueryHelper.screenWidth(context);
+    double h = MediaQueryHelper.screenHeight(context);
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 150,
-        height: 150,
-        margin: const EdgeInsets.only(right: 12),
         decoration: BoxDecoration(
-          color: const Color.fromARGB(255, 251, 253, 251),
+          color: Colors.white,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(),
+          border: Border.all(
+            color: Color(0xFF7B7A7A),
+            width: 0.5,
+          ),
         ),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Image.asset(imagePath, height: 50, fit: BoxFit.contain),
-            const SizedBox(height: 8),
-            Text(label,
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            const Spacer(),
+            Image.asset(imagePath, height: w * 0.08, fit: BoxFit.contain),
+            const Spacer(),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+            SizedBox(height: h * 0.01),
           ],
         ),
       ),

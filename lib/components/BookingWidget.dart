@@ -27,7 +27,9 @@ class BookingWidget extends StatefulWidget {
 
 class BookingWidgetState extends State<BookingWidget> {
   RideService rideService = RideService();
-  final int timerMaxSeconds = appStore.rideMinutes != null ? int.parse(appStore.rideMinutes!) * 60 : 5 * 60;
+  final int timerMaxSeconds = appStore.rideMinutes != null
+      ? int.parse(appStore.rideMinutes!) * 60
+      : 5 * 60;
 
   int currentSeconds = 0;
   int duration = 0;
@@ -36,7 +38,8 @@ class BookingWidgetState extends State<BookingWidget> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   DateTime? d2;
 
-  String get timerText => '${((duration - currentSeconds) ~/ 60).toString().padLeft(2, '0')}: ${((duration - currentSeconds) % 60).toString().padLeft(2, '0')}';
+  String get timerText =>
+      '${((duration - currentSeconds) ~/ 60).toString().padLeft(2, '0')}: ${((duration - currentSeconds) % 60).toString().padLeft(2, '0')}';
   bool called = false;
 
   @override
@@ -51,10 +54,13 @@ class BookingWidgetState extends State<BookingWidget> {
     if (sharedPref.getString(IS_TIME) == null) {
       duration = timerMaxSeconds;
       startTimeout();
-      sharedPref.setString(IS_TIME, DateTime.now().add(Duration(seconds: timerMaxSeconds)).toString());
+      sharedPref.setString(IS_TIME,
+          DateTime.now().add(Duration(seconds: timerMaxSeconds)).toString());
       sharedPref.setString(REMAINING_TIME, timerMaxSeconds.toString());
     } else {
-      duration = DateTime.parse(sharedPref.getString(IS_TIME)!).difference(DateTime.now()).inSeconds;
+      duration = DateTime.parse(sharedPref.getString(IS_TIME)!)
+          .difference(DateTime.now())
+          .inSeconds;
       if (duration > 0) {
         startTimeout();
       } else {
@@ -132,7 +138,8 @@ class BookingWidgetState extends State<BookingWidget> {
               "reason": "Ride is auto cancelled",
             };
             appStore.setLoading(true);
-            rideRequestUpdate(request: req, rideId: widget.id).then((value) async {
+            rideRequestUpdate(request: req, rideId: widget.id)
+                .then((value) async {
               appStore.setLoading(false);
               toast(language.noNearByDriverFound);
               sharedPref.remove(REMAINING_TIME);
@@ -154,7 +161,8 @@ class BookingWidgetState extends State<BookingWidget> {
       "status": CANCELED,
       "reason": reason,
     };
-    await rideRequestUpdate(request: req, rideId: widget.id).then((value) async {
+    await rideRequestUpdate(request: req, rideId: widget.id)
+        .then((value) async {
       toast(value.message);
     }).catchError((error) {
       log(error.toString());
@@ -188,11 +196,19 @@ class BookingWidgetState extends State<BookingWidget> {
               if (d2 != null)
                 Container(
                     padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(color: primaryColor, borderRadius: radius(8)),
+                    decoration: BoxDecoration(
+                        color: primaryColor, borderRadius: radius(8)),
                     child: StreamBuilder(
                       stream: Stream.periodic(Duration(seconds: 1)),
-                      builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
-                        if (d2 != null && d2!.difference(DateTime.parse(DateTime.now().toUtc().toString().replaceAll("Z", ""))).isNegative) {
+                      builder: (BuildContext context,
+                          AsyncSnapshot<dynamic> snapshot) {
+                        if (d2 != null &&
+                            d2!
+                                .difference(DateTime.parse(DateTime.now()
+                                    .toUtc()
+                                    .toString()
+                                    .replaceAll("Z", "")))
+                                .isNegative) {
                           // print("CheckDateTImeIssue++++++++++123186:${d2!.difference(DateTime.now().toUtc())}");
                           Map req = {
                             'status': CANCELED,
@@ -202,7 +218,8 @@ class BookingWidgetState extends State<BookingWidget> {
                           d2 = null;
                           print("AutoCancelFunctionCall:::::");
                           appStore.setLoading(true);
-                          rideRequestUpdate(request: req, rideId: widget.id).then((value) async {
+                          rideRequestUpdate(request: req, rideId: widget.id)
+                              .then((value) async {
                             appStore.setLoading(false);
                             toast(language.noNearByDriverFound);
                             sharedPref.remove(REMAINING_TIME);
@@ -212,13 +229,42 @@ class BookingWidgetState extends State<BookingWidget> {
                             log(error.toString());
                           });
                         }
-                        if (d2 != null && d2!.difference(DateTime.parse(DateTime.now().toUtc().toString().replaceAll("Z", ""))).isNegative)
-                          return Text("--:--", style: boldTextStyle(color: Colors.white));
-                        if (d2 == null) return Text("--:--", style: boldTextStyle(color: Colors.white));
+                        if (d2 != null &&
+                            d2!
+                                .difference(DateTime.parse(DateTime.now()
+                                    .toUtc()
+                                    .toString()
+                                    .replaceAll("Z", "")))
+                                .isNegative)
+                          return Text("--:--",
+                              style: boldTextStyle(color: Colors.white));
+                        if (d2 == null)
+                          return Text("--:--",
+                              style: boldTextStyle(color: Colors.white));
                         return Text(
-                            (d2!.difference(DateTime.parse(DateTime.now().toUtc().toString().replaceAll("Z", ""))).inSeconds / 60).toInt().toString().padLeft(2, "0") +
+                            (d2!
+                                            .difference(DateTime.parse(
+                                                DateTime.now()
+                                                    .toUtc()
+                                                    .toString()
+                                                    .replaceAll("Z", "")))
+                                            .inSeconds /
+                                        60)
+                                    .toInt()
+                                    .toString()
+                                    .padLeft(2, "0") +
                                 ":" +
-                                (d2!.difference(DateTime.parse(DateTime.now().toUtc().toString().replaceAll("Z", ""))).inSeconds % 60).toString().padLeft(2, "0").toString(),
+                                (d2!
+                                            .difference(DateTime.parse(
+                                                DateTime.now()
+                                                    .toUtc()
+                                                    .toString()
+                                                    .replaceAll("Z", "")))
+                                            .inSeconds %
+                                        60)
+                                    .toString()
+                                    .padLeft(2, "0")
+                                    .toString(),
                             style: boldTextStyle(color: Colors.white));
                       },
                     )
@@ -227,9 +273,13 @@ class BookingWidgetState extends State<BookingWidget> {
             ],
           ),
           SizedBox(height: 8),
-          Lottie.asset(bookingAnim, height: 100, width: MediaQuery.of(context).size.width, fit: BoxFit.contain),
+          Lottie.asset(bookingAnim,
+              height: 200,
+              width: MediaQuery.of(context).size.width,
+              fit: BoxFit.contain),
           SizedBox(height: 20),
-          Text(language.weAreLookingForNearDriversAcceptsYourRide, style: primaryTextStyle(), textAlign: TextAlign.center),
+          Text(language.weAreLookingForNearDriversAcceptsYourRide,
+              style: primaryTextStyle(), textAlign: TextAlign.center),
           SizedBox(height: 16),
           AppButtonWidget(
             width: MediaQuery.of(context).size.width,

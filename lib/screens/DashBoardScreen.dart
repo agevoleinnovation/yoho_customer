@@ -395,6 +395,117 @@ class DashBoardScreenState extends State<DashBoardScreen> {
     if (mounted) super.setState(fn);
   }
 
+  String porterLogisticsMapStyle = '''
+[
+  /* 🌍 Base land – natural */
+  {
+    "elementType": "geometry",
+    "stylers": [
+      { "color": "#f3f4f1" }
+    ]
+  },
+
+  /* ❌ REMOVE 3D BUILDINGS COMPLETELY */
+  {
+    "featureType": "building",
+    "stylers": [
+      { "visibility": "off" }
+    ]
+  },
+  {
+    "elementType": "geometry.3d",
+    "stylers": [
+      { "visibility": "off" }
+    ]
+  },
+
+  /* ❌ Remove icons clutter */
+  {
+    "elementType": "labels.icon",
+    "stylers": [
+      { "visibility": "off" }
+    ]
+  },
+
+  /* 🏷️ Subtle text labels */
+  {
+    "elementType": "labels.text.fill",
+    "stylers": [
+      { "color": "#6b6b6b" }
+    ]
+  },
+  {
+    "elementType": "labels.text.stroke",
+    "stylers": [
+      { "color": "#f3f4f1" }
+    ]
+  },
+
+  /* ❌ Hide POIs (shops, restaurants, etc.) */
+  {
+    "featureType": "poi",
+    "stylers": [
+      { "visibility": "off" }
+    ]
+  },
+
+  /* ❌ Hide transit clutter */
+  {
+    "featureType": "transit",
+    "stylers": [
+      { "visibility": "off" }
+    ]
+  },
+
+  /* ❌ Hide administrative borders */
+  {
+    "featureType": "administrative",
+    "stylers": [
+      { "visibility": "off" }
+    ]
+  },
+
+  /* 🚧 Roads – natural contrast */
+  {
+    "featureType": "road",
+    "elementType": "geometry",
+    "stylers": [
+      { "color": "#ffffff" }
+    ]
+  },
+  {
+    "featureType": "road",
+    "elementType": "labels.text.fill",
+    "stylers": [
+      { "color": "#8a8a8a" }
+    ]
+  },
+
+  /* 🛣️ Highways slightly darker */
+  {
+    "featureType": "road.highway",
+    "elementType": "geometry",
+    "stylers": [
+      { "color": "#e2e2e2" }
+    ]
+  },
+
+  /* 🌊 Natural water */
+  {
+    "featureType": "water",
+    "elementType": "geometry",
+    "stylers": [
+      { "color": "#d7e3e8" }
+    ]
+  }
+]
+''';
+
+  void onMapCreated(GoogleMapController controller) {
+    mapController = controller;
+    controller.setMapStyle(porterLogisticsMapStyle);
+  }
+
   @override
   Widget build(BuildContext context) {
     LiveStream().on(CHANGE_LANGUAGE, (p0) {
@@ -413,21 +524,23 @@ class DashBoardScreenState extends State<DashBoardScreen> {
       ),
       resizeToAvoidBottomInset: false,
       key: _scaffoldKey,
-      drawer: DrawerComponent(),
+      // drawer: DrawerComponent(),
       body: Stack(
         children: [
           if (sharedPref.getDouble(LATITUDE) != null &&
               sharedPref.getDouble(LONGITUDE) != null)
             GoogleMap(
-              onMapCreated: (controller) {
-                mapController = controller;
-              },
+              onMapCreated: onMapCreated,
               padding: EdgeInsets.only(top: context.statusBarHeight + 4 + 24),
-              compassEnabled: true,
-              myLocationButtonEnabled: false,
-              myLocationEnabled: true,
+              buildingsEnabled: false, // 👈 VERY IMPORTANT
+              indoorViewEnabled: false,
+              trafficEnabled: false,
+
               mapToolbarEnabled: false,
               zoomControlsEnabled: false,
+              myLocationButtonEnabled: false,
+              compassEnabled: true,
+              myLocationEnabled: true,
               mapType: MapType.normal,
               markers: markers.map((e) => e).toSet(),
               polylines: _polyLines,
@@ -447,10 +560,10 @@ class DashBoardScreenState extends State<DashBoardScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                topWidget(),
-                SizedBox(
-                  height: 8,
-                ),
+                // topWidget(),
+                // SizedBox(
+                //   height: 8,
+                // ),
                 inkWellWidget(
                   onTap: () async {
                     final geoPosition = await Geolocator.getCurrentPosition(

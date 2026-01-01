@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:lottie/lottie.dart';
+import 'package:taxi_booking/helper/media_query_helper.dart';
 import 'package:taxi_booking/utils/Extensions/dataTypeExtensions.dart';
+import 'package:taxi_booking/utils/images.dart';
 
 import '../../main.dart';
 import '../../network/RestApis.dart';
@@ -44,7 +47,8 @@ class WalletScreenState extends State<WalletScreen> {
     super.initState();
     init();
     scrollController.addListener(() {
-      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
+      if (scrollController.position.pixels ==
+          scrollController.position.maxScrollExtent) {
         if (currentPage < totalPage) {
           appStore.setLoading(true);
           currentPage++;
@@ -68,7 +72,8 @@ class WalletScreenState extends State<WalletScreen> {
 
       currentPage = value.pagination!.currentPage!;
       totalPage = value.pagination!.totalPages!;
-      if (value.walletBalance != null) totalAmount = value.walletBalance!.totalAmount!;
+      if (value.walletBalance != null)
+        totalAmount = value.walletBalance!.totalAmount!;
       if (currentPage == 1) {
         walletData.clear();
       }
@@ -96,46 +101,115 @@ class WalletScreenState extends State<WalletScreen> {
 
   @override
   Widget build(BuildContext context) {
+    double h = MediaQueryHelper.screenHeight(context);
+    double w = MediaQueryHelper.screenWidth(context);
+
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: primaryColor,
+      statusBarIconBrightness: Brightness.light,
+      statusBarBrightness: Brightness.dark,
+    ));
+
     return Scaffold(
+      backgroundColor: backgroundColor,
       appBar: AppBar(
-        title: Text(language.wallet, style: boldTextStyle(color: appTextPrimaryColorWhite)),
+        backgroundColor: transparent,
+        surfaceTintColor: transparent,
+        title: Text(language.wallet, style: boldTextStyle(color: black)),
       ),
       body: Observer(builder: (context) {
         return Stack(
           children: [
             SingleChildScrollView(
               physics: BouncingScrollPhysics(),
-              padding: EdgeInsets.fromLTRB(16, 20, 16, 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Align(
-                    alignment: Alignment.center,
-                    child: Container(
-                      padding: EdgeInsets.all(16),
-                      margin: EdgeInsets.only(bottom: 16),
-                      decoration: BoxDecoration(color: primaryColor, borderRadius: BorderRadius.circular(defaultRadius)),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(language.availableBalance, style: secondaryTextStyle(color: Colors.white)),
-                          SizedBox(height: 8),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            mainAxisSize: MainAxisSize.max,
-                            children: [
-                              printAmountWidget(amount: totalAmount.toStringAsFixed(digitAfterDecimal), size: 22, color: Colors.white),
-                            ],
-                          )
-                        ],
+                  Padding(
+                    padding:
+                        EdgeInsets.fromLTRB(w * 0.04, 0, w * 0.04, w * 0.04),
+                    child: SizedBox(
+                      height: MediaQueryHelper.screenHeight(context) * 0.13,
+                      child: Align(
+                        alignment: Alignment.center,
+                        child: Stack(
+                          fit: StackFit.loose,
+                          alignment: Alignment.center,
+                          children: [
+                            Positioned(
+                              child: ClipRRect(
+                                borderRadius:
+                                    BorderRadius.circular(defaultRadius),
+                                child: Container(
+                                  child: Lottie.asset(
+                                    wallteBackAnim,
+                                    height:
+                                        MediaQueryHelper.screenHeight(context) *
+                                            0.12,
+                                    width: MediaQuery.of(context).size.width,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Container(
+                              padding: EdgeInsets.all(w * 0.03),
+                              decoration: BoxDecoration(
+                                  borderRadius:
+                                      BorderRadius.circular(defaultRadius)),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.max,
+                                    children: [
+                                      printAmountWidget(
+                                          amount: totalAmount.toStringAsFixed(
+                                              digitAfterDecimal),
+                                          weight: FontWeight.w500,
+                                          size: 40,
+                                          color: Colors.white),
+                                    ],
+                                  ),
+                                  Text(language.availableBalance,
+                                      style: secondaryTextStyle(
+                                        color: Colors.white,
+                                        size: 12,
+                                        weight: FontWeight.w300,
+                                      )),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                  Text(language.recentTransactions, style: primaryTextStyle()),
+                  Padding(
+                    padding: EdgeInsets.only(left: w * 0.04),
+                    child: Row(
+                      children: [
+                        Text(
+                          language.recentTransactions.toUpperCase(),
+                          style: primaryTextStyle(),
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                        Expanded(
+                          child: Divider(
+                            color: black,
+                            height: 1.5,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   AnimationLimiter(
                     child: ListView.builder(
-                      padding: EdgeInsets.only(top: 8, bottom: 8),
+                      padding: EdgeInsets.all(w * 0.04),
                       physics: NeverScrollableScrollPhysics(),
                       itemCount: walletData.length,
                       shrinkWrap: true,
@@ -148,32 +222,74 @@ class WalletScreenState extends State<WalletScreen> {
                           duration: Duration(milliseconds: 375),
                           child: SlideAnimation(
                             child: Container(
-                              margin: EdgeInsets.only(top: 8, bottom: 8),
+                              margin: EdgeInsets.only(top: w * 0.02),
                               padding: EdgeInsets.all(8),
-                              decoration: BoxDecoration(border: Border.all(color: Colors.grey.withOpacity(0.4)), borderRadius: BorderRadius.circular(defaultRadius)),
+                              decoration: BoxDecoration(
+                                  color: white,
+                                  border: Border.all(
+                                      color: Colors.grey.withOpacity(0.4)),
+                                  borderRadius:
+                                      BorderRadius.circular(defaultRadius)),
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Container(
-                                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(defaultRadius), color: Colors.grey.withOpacity(0.2)),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(
+                                            defaultRadius),
+                                        color: Colors.grey.withOpacity(0.2)),
                                     padding: EdgeInsets.all(8),
-                                    child: Icon(data.type == CREDIT ? Icons.add : Icons.remove, color: primaryColor),
+                                    child: Icon(
+                                        data.type == CREDIT
+                                            ? Icons.add
+                                            : Icons.remove,
+                                        color: primaryColor),
                                   ),
                                   SizedBox(width: 8),
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        Text(data.type == DEBIT ? language.moneyDebit : language.moneyDeposited, style: boldTextStyle(size: 16)),
+                                        Text(
+                                          data.type == DEBIT
+                                              ? language.moneyDebit
+                                              : language.moneyDeposited,
+                                          style: boldTextStyle(
+                                            size: 16,
+                                            weight: FontWeight.w500,
+                                          ),
+                                        ),
                                         SizedBox(height: 4),
-                                        Text(printDate(data.createdAt!), style: secondaryTextStyle(size: 12)),
+                                        Text(
+                                          printDate(data.createdAt!),
+                                          style: secondaryTextStyle(
+                                            size: 12,
+                                            weight: FontWeight.w400,
+                                          ),
+                                        ),
                                       ],
                                     ),
                                   ),
                                   Row(
                                     children: [
-                                      Text("${data.type == CREDIT ? "+" : "-"}", style: boldTextStyle(color: data.type == CREDIT ? Colors.green : Colors.red)),
-                                      printAmountWidget(amount: '${data.amount!.toStringAsFixed(digitAfterDecimal)}', color: data.type == CREDIT ? Colors.green : Colors.red, weight: FontWeight.bold)
+                                      Text(
+                                        "${data.type == CREDIT ? "+" : "-"}",
+                                        style: boldTextStyle(
+                                          color: data.type == CREDIT
+                                              ? Colors.green
+                                              : Colors.red,
+                                          weight: FontWeight.w500,
+                                        ),
+                                      ),
+                                      printAmountWidget(
+                                        amount:
+                                            '${data.amount!.toStringAsFixed(digitAfterDecimal)}',
+                                        color: data.type == CREDIT
+                                            ? Colors.green
+                                            : Colors.red,
+                                        weight: FontWeight.w500,
+                                      )
                                     ],
                                   ),
                                 ],
@@ -191,53 +307,62 @@ class WalletScreenState extends State<WalletScreen> {
               visible: appStore.isLoading,
               child: loaderWidget(),
             ),
-            !appStore.isLoading && walletData.isEmpty ? emptyWidget() : SizedBox(),
+            !appStore.isLoading && walletData.isEmpty
+                ? emptyWidget()
+                : SizedBox(),
           ],
         );
       }),
-      bottomNavigationBar: Padding(
+      floatingActionButton: Padding(
         padding: EdgeInsets.all(16),
         child: Row(
           children: [
-            if (totalAmount > 0)
-              Expanded(
-                child: AppButtonWidget(
-                  text: language.withDraw,
-                  width: MediaQuery.of(context).size.width,
-                  onTap: () async {
-                    if (userBankAccount != null && userBankAccount!.accountNumber.validate().isNotEmpty) {
-                      launchScreen(
-                          context,
-                          WithDrawScreen(
-                            bankInfo: userBankAccount!,
-                            onTap: () {
-                              init();
-                            },
-                          ));
-                    } else {
-                      toast(language.missingBankDetail);
-                      await launchScreen(context, BankInfoScreen());
-                      getBankDetail();
-                      // if (res != null) {
-                      //   getBankDetail();
-                      // }
-                    }
-                  },
-                ),
-              ),
-            if (totalAmount > 0) SizedBox(width: 16),
+            // if (totalAmount > 0)
+            //   Expanded(
+            //     child: AppButtonWidget(
+            //       text: language.withDraw,
+            //       width: MediaQuery.of(context).size.width,
+            //       onTap: () async {
+            //         if (userBankAccount != null &&
+            //             userBankAccount!.accountNumber.validate().isNotEmpty) {
+            //           launchScreen(
+            //               context,
+            //               WithDrawScreen(
+            //                 bankInfo: userBankAccount!,
+            //                 onTap: () {
+            //                   init();
+            //                 },
+            //               ));
+            //         } else {
+            //           toast(language.missingBankDetail);
+            //           await launchScreen(context, BankInfoScreen());
+            //           getBankDetail();
+            //           // if (res != null) {
+            //           //   getBankDetail();
+            //           // }
+            //         }
+            //       },
+            //     ),
+            //   ),
+            // if (totalAmount > 0)
+            SizedBox(width: MediaQueryHelper.screenWidth(context) * 0.45),
             Expanded(
               child: AppButtonWidget(
+                enableScaleAnimation: false,
                 text: language.addMoney,
                 onTap: () {
                   showModalBottomSheet(
                     context: context,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(defaultRadius), topRight: Radius.circular(defaultRadius))),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(defaultRadius),
+                            topRight: Radius.circular(defaultRadius))),
                     builder: (_) {
                       return Form(
                         key: formKey,
                         child: StatefulBuilder(
-                          builder: (BuildContext context, StateSetter setState) {
+                          builder:
+                              (BuildContext context, StateSetter setState) {
                             return Padding(
                               padding: MediaQuery.of(context).viewInsets,
                               child: SingleChildScrollView(
@@ -247,9 +372,11 @@ class WalletScreenState extends State<WalletScreen> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(language.addMoney, style: boldTextStyle()),
+                                        Text(language.addMoney,
+                                            style: boldTextStyle()),
                                         CloseButton(
                                           onPressed: () {
                                             Navigator.pop(context);
@@ -264,48 +391,105 @@ class WalletScreenState extends State<WalletScreen> {
                                       textFieldType: TextFieldType.PHONE,
                                       keyboardType: TextInputType.number,
                                       inputFormatters: [
-                                        FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*$')),
+                                        FilteringTextInputFormatter.allow(
+                                            RegExp(r'^\d*\.?\d*$')),
                                       ],
-                                      errorThisFieldRequired: language.thisFieldRequired,
+                                      errorThisFieldRequired:
+                                          language.thisFieldRequired,
                                       onChanged: (val) {
                                         //
                                       },
                                       validator: (String? val) {
-                                        if (appStore.minAmountToAdd != null && num.parse(val!) < appStore.minAmountToAdd!) {
-                                          addMoneyController.text = appStore.minAmountToAdd.toString();
-                                          addMoneyController.selection = TextSelection.fromPosition(TextPosition(offset: appStore.minAmountToAdd.toString().length));
+                                        if (appStore.minAmountToAdd != null &&
+                                            num.parse(val!) <
+                                                appStore.minAmountToAdd!) {
+                                          addMoneyController.text = appStore
+                                              .minAmountToAdd
+                                              .toString();
+                                          addMoneyController.selection =
+                                              TextSelection.fromPosition(
+                                                  TextPosition(
+                                                      offset: appStore
+                                                          .minAmountToAdd
+                                                          .toString()
+                                                          .length));
                                           return "${language.minimum} ${appStore.minAmountToAdd} ${language.required}";
-                                        } else if (appStore.maxAmountToAdd != null && num.parse(val!) > appStore.maxAmountToAdd!) {
-                                          addMoneyController.text = appStore.maxAmountToAdd.toString();
-                                          addMoneyController.selection = TextSelection.fromPosition(TextPosition(offset: appStore.maxAmountToAdd.toString().length));
+                                        } else if (appStore.maxAmountToAdd !=
+                                                null &&
+                                            num.parse(val!) >
+                                                appStore.maxAmountToAdd!) {
+                                          addMoneyController.text = appStore
+                                              .maxAmountToAdd
+                                              .toString();
+                                          addMoneyController.selection =
+                                              TextSelection.fromPosition(
+                                                  TextPosition(
+                                                      offset: appStore
+                                                          .maxAmountToAdd
+                                                          .toString()
+                                                          .length));
                                           return "${language.maximum} ${appStore.maxAmountToAdd} ${language.required}";
                                         }
                                         return null;
                                       },
-                                      decoration: inputDecoration(context, label: language.amount),
+                                      decoration: inputDecoration(context,
+                                          label: language.amount),
                                     ),
                                     SizedBox(height: 16),
                                     Wrap(
                                       runSpacing: 8,
                                       spacing: 8,
-                                      children: appStore.walletPresetTopUpAmount.split('|').map((e) {
+                                      children: appStore.walletPresetTopUpAmount
+                                          .split('|')
+                                          .map((e) {
                                         return inkWellWidget(
                                           onTap: () {
-                                            currentIndex = appStore.walletPresetTopUpAmount.split('|').indexOf(e);
-                                            if (appStore.minAmountToAdd != null && num.parse(e) < appStore.minAmountToAdd!) {
-                                              addMoneyController.text = appStore.minAmountToAdd.toString();
-                                              addMoneyController.selection = TextSelection.fromPosition(TextPosition(offset: appStore.minAmountToAdd.toString().length));
-                                              toast("${language.minimum} ${appStore.minAmountToAdd} ${language.required}");
-                                            } else if (appStore.minAmountToAdd != null &&
-                                                int.parse(e) < appStore.minAmountToAdd! &&
-                                                appStore.maxAmountToAdd != null &&
-                                                int.parse(e) > appStore.maxAmountToAdd.toString().length) {
-                                              addMoneyController.text = appStore.maxAmountToAdd.toString();
-                                              addMoneyController.selection = TextSelection.fromPosition(TextPosition(offset: e.length));
-                                              toast("${language.maximum} ${appStore.maxAmountToAdd} ${language.required}");
+                                            currentIndex = appStore
+                                                .walletPresetTopUpAmount
+                                                .split('|')
+                                                .indexOf(e);
+                                            if (appStore.minAmountToAdd !=
+                                                    null &&
+                                                num.parse(e) <
+                                                    appStore.minAmountToAdd!) {
+                                              addMoneyController.text = appStore
+                                                  .minAmountToAdd
+                                                  .toString();
+                                              addMoneyController.selection =
+                                                  TextSelection.fromPosition(
+                                                      TextPosition(
+                                                          offset: appStore
+                                                              .minAmountToAdd
+                                                              .toString()
+                                                              .length));
+                                              toast(
+                                                  "${language.minimum} ${appStore.minAmountToAdd} ${language.required}");
+                                            } else if (appStore
+                                                        .minAmountToAdd !=
+                                                    null &&
+                                                int.parse(e) <
+                                                    appStore.minAmountToAdd! &&
+                                                appStore.maxAmountToAdd !=
+                                                    null &&
+                                                int.parse(e) >
+                                                    appStore.maxAmountToAdd
+                                                        .toString()
+                                                        .length) {
+                                              addMoneyController.text = appStore
+                                                  .maxAmountToAdd
+                                                  .toString();
+                                              addMoneyController.selection =
+                                                  TextSelection.fromPosition(
+                                                      TextPosition(
+                                                          offset: e.length));
+                                              toast(
+                                                  "${language.maximum} ${appStore.maxAmountToAdd} ${language.required}");
                                             } else {
                                               addMoneyController.text = e;
-                                              addMoneyController.selection = TextSelection.fromPosition(TextPosition(offset: e.length));
+                                              addMoneyController.selection =
+                                                  TextSelection.fromPosition(
+                                                      TextPosition(
+                                                          offset: e.length));
                                             }
 
                                             setState(() {});
@@ -313,13 +497,34 @@ class WalletScreenState extends State<WalletScreen> {
                                           child: Container(
                                             padding: EdgeInsets.all(8),
                                             decoration: BoxDecoration(
-                                              color: currentIndex == appStore.walletPresetTopUpAmount.split('|').indexOf(e) ? primaryColor : Colors.white,
-                                              border: Border.all(color: currentIndex == appStore.walletPresetTopUpAmount.split('|').indexOf(e) ? primaryColor : Colors.grey),
-                                              borderRadius: BorderRadius.circular(defaultRadius),
+                                              color: currentIndex ==
+                                                      appStore
+                                                          .walletPresetTopUpAmount
+                                                          .split('|')
+                                                          .indexOf(e)
+                                                  ? primaryColor
+                                                  : Colors.white,
+                                              border: Border.all(
+                                                  color: currentIndex ==
+                                                          appStore
+                                                              .walletPresetTopUpAmount
+                                                              .split('|')
+                                                              .indexOf(e)
+                                                      ? primaryColor
+                                                      : Colors.grey),
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      defaultRadius),
                                             ),
                                             child: printAmountWidget(
                                                 amount: '${e}',
-                                                color: currentIndex == appStore.walletPresetTopUpAmount.split('|').indexOf(e) ? Colors.white : primaryColor,
+                                                color: currentIndex ==
+                                                        appStore
+                                                            .walletPresetTopUpAmount
+                                                            .split('|')
+                                                            .indexOf(e)
+                                                    ? Colors.white
+                                                    : primaryColor,
                                                 size: 14,
                                                 weight: FontWeight.bold),
                                           ),
@@ -332,25 +537,41 @@ class WalletScreenState extends State<WalletScreen> {
                                         Expanded(
                                           child: AppButtonWidget(
                                             text: language.addMoney,
-                                            textStyle: boldTextStyle(color: Colors.white),
-                                            width: MediaQuery.of(context).size.width,
+                                            textStyle: boldTextStyle(
+                                                color: Colors.white),
+                                            width: MediaQuery.of(context)
+                                                .size
+                                                .width,
                                             color: primaryColor,
                                             onTap: () async {
-                                              if (addMoneyController.text.isNotEmpty) {
-                                                if (formKey.currentState!.validate() && addMoneyController.text.isNotEmpty) {
+                                              if (addMoneyController
+                                                  .text.isNotEmpty) {
+                                                if (formKey.currentState!
+                                                        .validate() &&
+                                                    addMoneyController
+                                                        .text.isNotEmpty) {
                                                   Navigator.pop(context);
-                                                  bool res =
-                                                      await launchScreen(context, PaymentScreen(amount: num.parse(addMoneyController.text)), pageRouteAnimation: PageRouteAnimation.SlideBottomTop);
+                                                  bool res = await launchScreen(
+                                                      context,
+                                                      PaymentScreen(
+                                                          amount: num.parse(
+                                                              addMoneyController
+                                                                  .text)),
+                                                      pageRouteAnimation:
+                                                          PageRouteAnimation
+                                                              .SlideBottomTop);
                                                   if (res == true) {
                                                     getWalletListApi();
                                                   }
                                                   addMoneyController.clear();
                                                   currentIndex = -1;
                                                 } else {
-                                                  toast(language.pleaseSelectAmount);
+                                                  toast(language
+                                                      .pleaseSelectAmount);
                                                 }
                                               } else {
-                                                toast(language.pleaseSelectAmount);
+                                                toast(language
+                                                    .pleaseSelectAmount);
                                               }
                                             },
                                           ),

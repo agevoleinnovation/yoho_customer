@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:taxi_booking/screens/DashBoardVehicles.dart';
 import 'package:taxi_booking/utils/images.dart';
 
 import '../components/AboutWidget.dart';
@@ -102,7 +103,7 @@ class RideDetailScreenState extends State<RideDetailScreen> {
         if (Navigator.canPop(context)) {
           return true;
         } else {
-          launchScreen(context, DashBoardScreen(),
+          launchScreen(context, DashboardVehicles(),
               isNewTask: true,
               pageRouteAnimation: PageRouteAnimation.SlideBottomTop);
           return false;
@@ -163,7 +164,7 @@ class RideDetailScreenState extends State<RideDetailScreen> {
                           text: language.continueNewRide,
                           width: MediaQuery.of(context).size.width,
                           onTap: () {
-                            launchScreen(context, DashBoardScreen(),
+                            launchScreen(context, DashboardVehicles(),
                                 isNewTask: true,
                                 pageRouteAnimation:
                                     PageRouteAnimation.SlideBottomTop);

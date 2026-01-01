@@ -69,13 +69,14 @@ void main() async {
   } else {
     try {
       await Firebase.initializeApp(
-          options: FirebaseOptions(
-        apiKey: apiKeyFirebase,
-        appId: appIdAndroid,
-        messagingSenderId: messagingSenderId,
-        projectId: projectId,
-        storageBucket: storageBucket,
-      ));
+        options: FirebaseOptions(
+          apiKey: apiKeyFirebase,
+          appId: appIdAndroid,
+          messagingSenderId: messagingSenderId,
+          projectId: projectId,
+          storageBucket: storageBucket,
+        ),
+      );
     } catch (e) {
       await Firebase.initializeApp();
     }
@@ -171,8 +172,8 @@ class _MyAppState extends State<MyApp> {
           debugShowCheckedModeBanner: false,
           title: mAppName,
           theme: AppTheme.lightTheme,
-          darkTheme: AppTheme.darkTheme,
-          themeMode: appStore.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+          darkTheme: AppTheme.lightTheme,
+          themeMode: appStore.isDarkMode ? ThemeMode.light : ThemeMode.light,
           builder: (context, child) {
             return ScrollConfiguration(behavior: MyBehavior(), child: child!);
           },

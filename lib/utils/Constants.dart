@@ -9,13 +9,13 @@ const mAppName = 'Yoho';
 // region Google map key
 const GOOGLE_MAP_API_KEY = 'AIzaSyDjPmatviatQPQQ70DKJS9ybyCV_ROGVkw';
 
-const fontFamily = 'Poppins';
+const fontFamily = 'Fredoka';
 
 //endregion
 
 //region DomainUrl
 const DOMAIN_URL =
-    'https://www.bookyoho.com'; // Don't add slash at the end of the url
+    'https://yohocore.brightindiaglobal.com'; // Don't add slash at the end of the url
 //endregion
 
 //region OneSignal Keys
@@ -54,9 +54,9 @@ const PRESENT_TIP_AMOUNT_CONST = '10|20|30';
 //endregion
 
 // INTRO SCREEN IMAGES ic_walk1,ic_walk2 and ic_walk3
-const walkthrough_image_1 = ic_walk1;
-const walkthrough_image_2 = ic_walk2;
-const walkthrough_image_3 = ic_walk3;
+// const walkthrough_image_1 = ic_walk1;
+// const walkthrough_image_2 = ic_walk2;
+// const walkthrough_image_3 = ic_walk3;
 
 //region url
 const mBaseUrl = "$DOMAIN_URL/api/";
@@ -82,7 +82,7 @@ double desktopBreakpointGlobal = 720.0;
 double statisticsItemWidth = 230.0;
 double defaultAppButtonElevation = 4.0;
 
-bool enableAppButtonScaleAnimationGlobal = true;
+bool enableAppButtonScaleAnimationGlobal = false;
 int? appButtonScaleAnimationDurationGlobal;
 ShapeBorder? defaultAppButtonShapeBorder;
 
@@ -131,6 +131,7 @@ const LOGIN_TYPE = 'login_type';
 const COUNTRY = 'COUNTRY';
 const LATITUDE = 'LATITUDE';
 const LONGITUDE = 'LONGITUDE';
+const IS_FIRST_DASHBOARD_ANIM = 'IS_FIRST_DASHBOARD_ANIM';
 //endregion
 
 //region Taxi Status

@@ -1,8 +1,6 @@
 const ic_app_logo = 'assets/images/logo.png';
 const ic_logo_white = 'assets/images/logo.png';
-const ic_walk1 = 'assets/images/ic_walk1.png';
-const ic_walk2 = 'assets/images/ic_walk2.png';
-const ic_walk3 = 'assets/images/ic_walk3.png';
+const ic_logo_hr = 'assets/images/logo_white.png';
 
 const car_img = 'assets/icons/car_img.png';
 const SourceIOSIcon = 'assets/icons/ic_source_pin.png';
@@ -52,5 +50,7 @@ const messageDetect = "assets/json_files/message_detect_anim.json";
 const taxiAnim = "assets/json_files/taxi.json";
 const locationAnim = "assets/json_files/location-permissions.json";
 const bookingAnim = "assets/json_files/booking.json";
+const wallteBackAnim = "assets/json_files/wallet-background.json";
+const bookingSuccessAnim = "assets/json_files/bookingSuccess.json";
 
 const languageJsonPath = "staticjson/keyword_list.json";

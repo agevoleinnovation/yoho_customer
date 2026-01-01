@@ -7,7 +7,7 @@
         "screenId": "1",
         "keyword_id": 362,
         "keyword_name": "driver_walkthrough_title_1",
-        "keyword_value": "Get Ride Request"
+        "keyword_value": "Get Order Request"
       },
       {
         "screenId": "1",
@@ -157,7 +157,7 @@
         "screenId": "1",
         "keyword_id": 257,
         "keyword_name": "rideComplete",
-        "keyword_value": "Confirm Ride Complete"
+        "keyword_value": "Confirm Order Complete"
       }
     ]
   },
@@ -403,13 +403,13 @@
         "screenId": "5",
         "keyword_id": 393,
         "keyword_name": "schedule_list_title",
-        "keyword_value": "Your Scheduled Rides"
+        "keyword_value": "Your Scheduled orders"
       },
       {
         "screenId": "5",
         "keyword_id": 394,
         "keyword_name": "schedule_list_desc",
-        "keyword_value": "Manage your upcoming trips with ease. Your planned rides appear here."
+        "keyword_value": "Manage your upcoming trips with ease. Your planned orders appear here."
       },
       {
         "screenId": "5",
@@ -475,7 +475,7 @@
         "screenId": "5",
         "keyword_id": 105,
         "keyword_name": "weAreLookingForNearDriversAcceptsYourRide",
-        "keyword_value": "We are looking for nearby drivers to accept your ride"
+        "keyword_value": "We are looking for nearby drivers to accept your order"
       },
       {
         "screenId": "5",
@@ -595,7 +595,7 @@
   },
   {
     "screenID": "9",
-    "ScreenName": "Ride Details Screen",
+    "ScreenName": "Order Details Screen",
     "keyword_data": [
       {
         "screenId": "9",
@@ -619,7 +619,7 @@
         "screenId": "9",
         "keyword_id": 312,
         "keyword_name": "aboutRider",
-        "keyword_value": "About Rider"
+        "keyword_value": "About Orderr"
       },
       {
         "screenId": "9",
@@ -643,7 +643,7 @@
         "screenId": "9",
         "keyword_id": 90,
         "keyword_name": "rideHistory",
-        "keyword_value": "Ride History"
+        "keyword_value": "Order History"
       },
       {
         "screenId": "9",
@@ -655,19 +655,19 @@
         "screenId": "9",
         "keyword_id": 172,
         "keyword_name": "lblRide",
-        "keyword_value": "Ride"
+        "keyword_value": "Order"
       },
       {
         "screenId": "9",
         "keyword_id": 173,
         "keyword_name": "lblRideInformation",
-        "keyword_value": "Ride Information"
+        "keyword_value": "Order Information"
       },
       {
         "screenId": "9",
         "keyword_id": 235,
         "keyword_name": "riderInformation",
-        "keyword_value": "Rider Information"
+        "keyword_value": "Order Information"
       },
       {
         "screenId": "9",
@@ -1261,7 +1261,7 @@
         "screenId": "8",
         "keyword_id": 107,
         "keyword_name": "rides",
-        "keyword_value": "Rides"
+        "keyword_value": "Orders"
       },
       {
         "screenId": "25",
@@ -1309,7 +1309,7 @@
         "screenId": "25",
         "keyword_id": 118,
         "keyword_name": "newRideRequested",
-        "keyword_value": "New Ride Requested"
+        "keyword_value": "New Order Requested"
       },
       {
         "screenId": "25",
@@ -1435,7 +1435,7 @@
         "screenId": "25",
         "keyword_id": 179,
         "keyword_name": "lblWhoRidingMsg",
-        "keyword_value": "Confirm the rider & make sure the trip information"
+        "keyword_value": "Confirm the order & make sure the order information"
       },
       {
         "screenId": "25",
@@ -1465,7 +1465,7 @@
         "screenId": "25",
         "keyword_id": 191,
         "keyword_name": "cancelRide",
-        "keyword_value": "Cancel Ride"
+        "keyword_value": "Cancel Order"
       },
       {
         "screenId": "25",
@@ -1555,7 +1555,7 @@
         "screenId": "25",
         "keyword_id": 251,
         "keyword_name": "noNeedRide",
-        "keyword_value": "Don't need a ride anymore"
+        "keyword_value": "Don't need a order anymore"
       },
       {
         "screenId": "25",
@@ -1567,7 +1567,7 @@
         "screenId": "25",
         "keyword_id": 253,
         "keyword_name": "rideCanceledByDriver",
-        "keyword_value": "Ride canceled by Driver"
+        "keyword_value": "Order canceled by Driver"
       },
       {
         "screenId": "25",
@@ -1621,7 +1621,7 @@
         "screenId": "26",
         "keyword_id": 382,
         "keyword_name": "moreMoneyForWalletPayment",
-        "keyword_value": "more needed for ride payment."
+        "keyword_value": "more needed for order payment."
       },
       {
         "screenId": "26",
@@ -1633,7 +1633,7 @@
         "screenId": "26",
         "keyword_id": 62,
         "keyword_name": "rideId",
-        "keyword_value": "Ride ID"
+        "keyword_value": "Order ID"
       },
       {
         "screenId": "26",
@@ -1729,7 +1729,7 @@
         "screenId": "26",
         "keyword_id": 78,
         "keyword_name": "continueNewRide",
-        "keyword_value": "Continue with new ride"
+        "keyword_value": "Continue with new order"
       },
       {
         "screenId": "26",
@@ -1765,13 +1765,13 @@
         "screenId": "27",
         "keyword_id": 340,
         "keyword_name": "riderReview",
-        "keyword_value": "Rider Review"
+        "keyword_value": "Order Review"
       },
       {
         "screenId": "27",
         "keyword_id": 82,
         "keyword_name": "howWasYourRide",
-        "keyword_value": "May I inquire about your experience during the ride?"
+        "keyword_value": "May I inquire about your experience during the order?"
       },
       {
         "screenId": "27",
@@ -1903,7 +1903,7 @@
         "screenId": "30",
         "keyword_id": 140,
         "keyword_name": "toEnjoyYourRideExperiencePleaseAllowPermissions",
-        "keyword_value": "To enjoy your ride experience Please allow us the following permissions"
+        "keyword_value": "To enjoy your booking experience Please allow us the following permissions"
       }
     ]
   },
@@ -1969,13 +1969,13 @@
         "screenId": "32",
         "keyword_id": 330,
         "keyword_name": "yourAccountIs",
-        "keyword_value": "Taxi Rider"
+        "keyword_value": "Yoho"
       },
       {
         "screenId": "32",
         "keyword_id": 1,
         "keyword_name": "appName",
-        "keyword_value": "Taxi Rider"
+        "keyword_value": "Yoho"
       }
     ]
   },
@@ -2023,7 +2023,7 @@
         "screenId": "34",
         "keyword_id": 347,
         "keyword_name": "finishMsg",
-        "keyword_value": "Could you please confirm if the ride has concluded?"
+        "keyword_value": "Could you please confirm if the order has concluded?"
       },
       {
         "screenId": "34",
@@ -2035,7 +2035,7 @@
         "screenId": "34",
         "keyword_id": 349,
         "keyword_name": "startRideAskOTP",
-        "keyword_value": "To start the ride, ask the client for their OTP."
+        "keyword_value": "To start the order, ask the client for their OTP."
       },
       {
         "screenId": "34",

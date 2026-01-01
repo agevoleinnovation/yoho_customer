@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 
 import '../main.dart';
@@ -27,9 +28,15 @@ class DrawerComponent extends StatefulWidget {
 class _DrawerComponentState extends State<DrawerComponent> {
   @override
   Widget build(BuildContext context) {
-    return Drawer(
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: primaryColor,
+      statusBarIconBrightness: Brightness.light,
+      statusBarBrightness: Brightness.dark,
+    ));
+
+    return Scaffold(
       backgroundColor: Colors.white,
-      child: Stack(
+      body: Stack(
         children: [
           SingleChildScrollView(
             padding: EdgeInsets.all(16),

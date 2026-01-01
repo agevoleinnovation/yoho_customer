@@ -3,7 +3,7 @@ description: A new Flutter project.
 
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.0+1
+version: 1.0.2+3
 
 environment:
   sdk: ">=3.2.0 <4.0.0"
@@ -98,6 +98,8 @@ dependencies:
     sdk: flutter
   smsalert: ^0.1.3
   flutter_riverpod: ^2.6.1
+  shimmer: ^3.0.0
+  flutter_svg: ^2.2.3
 
 dev_dependencies:
   flutter_test:
@@ -119,28 +121,29 @@ flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
   image_path: "assets/images/logo.png"
-  adaptive_icon_background: "#FFFFFF" # Background color
+  adaptive_icon_background: "#F1FAEE" # Background color
   adaptive_icon_foreground: "assets/images/logo.png"
-  background_color: "#FFFFFF" # Add this for iOS
-  background_color_ios: "#FFFFFF"
+  background_color: "#F1FAEE" # Add this for iOS
+  background_color_ios: "#F1FAEE"
   min_sdk_android: 21
   remove_alpha_ios: true
 
 flutter_native_splash:
-  color: "#FFFFFF" # Background color
+  color: "#F1FAEE" # Background color
   image: "assets/images/logo.png" # Your logo
   android: true
   ios: true
   fullscreen: true
   android_12:
     image: "assets/images/logo.png"
-    icon_background_color: "#FFFFFF"
+    icon_background_color: "#F1FAEE"
 
 flutter:
   uses-material-design: true
 
   assets:
     - assets/images/
+    - assets/videos/
     - assets/fonts/
     - assets/json_files/
     - assets/icons/
@@ -194,4 +197,17 @@ flutter:
           weight: 900
         - asset: assets/fonts/Poppins/Poppins-BlackItalic.ttf
           style: italic
+          weight: 900
+
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka/Fredoka-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Fredoka/Fredoka-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Fredoka/Fredoka-Medium.ttf
+          weight: 600
+        - asset: assets/fonts/Fredoka/Fredoka-SemiBold.ttf
+          weight: 800
+        - asset: assets/fonts/Fredoka/Fredoka-Bold.ttf
           weight: 900

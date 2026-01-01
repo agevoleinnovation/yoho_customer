@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../main.dart';
 
 Color primaryColor = Color(0xFFE63946);
-Color backgroundColor = Color(0xFFF6F6F6);
+Color backgroundColor = Color(0xFFF1FAEE);
 Color navIconDefaultColor = Color(0xFF8B8B8B);
 Color borderColor = Color(0xFFF1FAEE);
 const scaffoldSecondaryDark = Color(0xFF1E1E1E);

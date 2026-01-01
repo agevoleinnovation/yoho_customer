@@ -23,5 +23,5 @@
     <dimen name="payment_sdk_input_corner_radius">8dp</dimen>
     <dimen name="payment_sdk_button_corner_radius">8dp</dimen>
 
-	<color name="ic_launcher_background">#FFFFFF</color>
+	<color name="ic_launcher_background">#F1FAEE</color>
 </resources>

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'dart:io';
 
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -406,23 +407,133 @@ Future<NotificationListModel> getNotification({required int page}) async {
           method: HttpMethod.POST)));
 }
 
+// Future<ModelSearchPlaceRes> searchAddressRequest({String? search}) async {
+//   return ModelSearchPlaceRes.fromJson(await handleResponse(
+//       await buildHttpResponse(
+//           'https://places.googleapis.com/v1/places:autocomplete',
+//           header_extra: {'X-Goog-Api-Key': '$GOOGLE_MAP_API_KEY'},
+//           request: {"input": search},
+//           method: HttpMethod.POST)));
+// }
+
+// Future<GooglePlacesApiResponse> searchAddressRequestPlaceId(
+//     {String? placeId}) async {
+//   return GooglePlacesApiResponse.fromJson(await handleResponse(
+//       await buildHttpResponse(
+//           'https://places.googleapis.com/v1/places/$placeId?fields=id,displayName,location&key=$GOOGLE_MAP_API_KEY',
+//           header_extra: {},
+//           method: HttpMethod.GET)));
+// }
+
+// Future<ModelSearchPlaceRes> searchAddressRequest({String? search}) async {
+//   return ModelSearchPlaceRes.fromJson(await handleResponse(
+//       await buildHttpResponse(
+//           'https://places.googleapis.com/v1/places:autocomplete',
+//           header_extra: {'X-Goog-Api-Key': '$GOOGLE_MAP_API_KEY'},
+//           request: {"input": search},
+//           method: HttpMethod.POST)));
+// }
+
 Future<ModelSearchPlaceRes> searchAddressRequest({String? search}) async {
-  return ModelSearchPlaceRes.fromJson(await handleResponse(
+  return ModelSearchPlaceRes.fromJson(
+    await handleResponse(
       await buildHttpResponse(
-          'https://places.googleapis.com/v1/places:autocomplete',
-          header_extra: {'X-Goog-Api-Key': '$GOOGLE_MAP_API_KEY'},
-          request: {"input": search},
-          method: HttpMethod.POST)));
+        'https://places.googleapis.com/v1/places:autocomplete',
+        method: HttpMethod.POST,
+        header_extra: {
+          'X-Goog-Api-Key': GOOGLE_MAP_API_KEY,
+          'Content-Type': 'application/json',
+          'authorization': '', // 🚫 VERY IMPORTANT
+        },
+        request: {
+          "input": search,
+          "includedRegionCodes": ["IN"],
+          "locationBias": {
+            "circle": {
+              "center": {
+                "latitude": 21.1702,
+                "longitude": 72.8311,
+              },
+              "radius": 50000.0
+            }
+          }
+        },
+      ),
+    ),
+  );
 }
 
-Future<GooglePlacesApiResponse> searchAddressRequestPlaceId(
-    {String? placeId}) async {
-  return GooglePlacesApiResponse.fromJson(await handleResponse(
-      await buildHttpResponse(
-          'https://places.googleapis.com/v1/places/$placeId?fields=id,displayName,location&key=$GOOGLE_MAP_API_KEY',
-          header_extra: {},
-          method: HttpMethod.GET)));
+Future<bool> isPlaceInsideSurat(GooglePlacesApiResponse place) async {
+  final double placeLat = place.location!.latitude!;
+  final double placeLng = place.location!.longitude!;
+
+  const double suratLat = 21.1702;
+  const double suratLng = 72.8311;
+
+  double distance = calculateDistanceKm(
+    suratLat,
+    suratLng,
+    placeLat,
+    placeLng,
+  );
+
+  return distance <= 50; // ✅ Only Surat + 70 KM
 }
+
+double calculateDistanceKm(
+  double lat1,
+  double lon1,
+  double lat2,
+  double lon2,
+) {
+  const double earthRadius = 6371; // KM
+
+  double dLat = _degToRad(lat2 - lat1);
+  double dLon = _degToRad(lon2 - lon1);
+
+  double a = sin(dLat / 2) * sin(dLat / 2) +
+      cos(_degToRad(lat1)) *
+          cos(_degToRad(lat2)) *
+          sin(dLon / 2) *
+          sin(dLon / 2);
+
+  double c = 2 * atan2(sqrt(a), sqrt(1 - a));
+  return earthRadius * c;
+}
+
+double _degToRad(double deg) => deg * (pi / 180);
+
+Future<GooglePlacesApiResponse> searchAddressRequestPlaceId({
+  String? placeId,
+}) async {
+  return GooglePlacesApiResponse.fromJson(
+    await handleResponse(
+      await buildHttpResponse(
+        'https://places.googleapis.com/v1/places/$placeId',
+        method: HttpMethod.GET,
+
+        // ✅ IMPORTANT: override headers
+        header_extra: {
+          'X-Goog-Api-Key': GOOGLE_MAP_API_KEY,
+          'X-Goog-FieldMask': 'id,displayName,location',
+          'Content-Type': 'application/json',
+
+          // 🚫 REMOVE AUTH
+          'authorization': '',
+        },
+      ),
+    ),
+  );
+}
+
+// Future<GooglePlacesApiResponse> searchAddressRequestPlaceId(
+//     {String? placeId}) async {
+//   return GooglePlacesApiResponse.fromJson(await handleResponse(
+//       await buildHttpResponse(
+//           'https://places.googleapis.com/v1/places/$placeId?fields=id,displayName,location&key=$GOOGLE_MAP_API_KEY',
+//           header_extra: {},
+//           method: HttpMethod.GET)));
+// }
 
 Future<LoginResponse> updateStatus(Map request) async {
   return LoginResponse.fromJson(await handleResponse(await buildHttpResponse(

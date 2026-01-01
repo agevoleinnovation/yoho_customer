@@ -53,7 +53,7 @@ class AppTheme {
     primarySwatch: createMaterialColor(primaryColor),
     primaryColor: primaryColor,
     scaffoldBackgroundColor: scaffoldColorDark,
-    fontFamily: GoogleFonts.nunito().fontFamily,
+    fontFamily: fontFamily,
     bottomNavigationBarTheme:
         BottomNavigationBarThemeData(backgroundColor: scaffoldSecondaryDark),
     iconTheme: IconThemeData(color: Colors.white),

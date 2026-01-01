@@ -14,7 +14,11 @@ class RideService extends BaseService {
   }
 
   Future addRide(FRideBookingModel rideBookingModel, int? rideID) {
-    return rideRef.doc("ride_$rideID").set(rideBookingModel.toJson()).then((value) {}).catchError((e) {
+    return rideRef
+        .doc("ride_$rideID")
+        .set(rideBookingModel.toJson())
+        .then((value) {})
+        .catchError((e) {
       log('===error $e');
     });
   }
@@ -31,7 +35,10 @@ class RideService extends BaseService {
 
   Future<List<FRideBookingModel>> fetchRideFuture({int? rideId}) {
     return rideRef.where('ride_id', isEqualTo: rideId).get().then((value) {
-      return value.docs.map((e) => FRideBookingModel.fromJson(e.data() as Map<String, dynamic>)).toList();
+      return value.docs
+          .map((e) =>
+              FRideBookingModel.fromJson(e.data() as Map<String, dynamic>))
+          .toList();
     });
   }
 

@@ -55,7 +55,7 @@ def keystoreProperties = new Properties()
 
 android {
     namespace = "com.agevole.yoho"
-    compileSdkVersion 35
+    compileSdkVersion 36
     ndkVersion = "27.0.12077973"
 
 //    compileOptions {
@@ -74,7 +74,7 @@ android {
     defaultConfig {
         applicationId "com.agevole.yoho"
         minSdkVersion 24
-        targetSdkVersion 35
+        targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         multiDexEnabled true

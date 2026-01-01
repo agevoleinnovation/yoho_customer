@@ -352,7 +352,7 @@ Widget printAmountWidget(
                   fontSize: size ?? textPrimarySizeGlobal,
                   color: color ?? textPrimaryColorGlobal,
                   fontWeight: weight ?? FontWeight.bold,
-                  fontFamily: GoogleFonts.roboto().fontFamily,
+                  fontFamily: fontFamily,
                   decoration: textDecoration ?? TextDecoration.none),
             ),
             Text(
@@ -363,7 +363,7 @@ Widget printAmountWidget(
                   fontSize: size ?? textPrimarySizeGlobal,
                   color: color ?? textPrimaryColorGlobal,
                   fontWeight: weight ?? FontWeight.bold,
-                  fontFamily: GoogleFonts.roboto().fontFamily,
+                  fontFamily: fontFamily,
                   decoration: textDecoration ?? TextDecoration.none),
             ),
           ]
@@ -374,7 +374,7 @@ Widget printAmountWidget(
                   fontSize: size ?? textPrimarySizeGlobal,
                   color: color ?? textPrimaryColorGlobal,
                   fontWeight: weight ?? FontWeight.bold,
-                  fontFamily: GoogleFonts.roboto().fontFamily,
+                  fontFamily: fontFamily,
                   decoration: textDecoration ?? TextDecoration.none),
             ),
             Text(
@@ -385,7 +385,7 @@ Widget printAmountWidget(
                   fontSize: size ?? textPrimarySizeGlobal,
                   color: color ?? textPrimaryColorGlobal,
                   fontWeight: weight ?? FontWeight.bold,
-                  fontFamily: GoogleFonts.roboto().fontFamily,
+                  fontFamily: fontFamily,
                   decoration: textDecoration ?? TextDecoration.none),
             ),
           ],

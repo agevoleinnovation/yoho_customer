@@ -9,7 +9,8 @@ import '../utils/Constants.dart';
 import '../utils/Extensions/dataTypeExtensions.dart';
 
 class NotificationService {
-  Future<void> sendPushNotifications(String title, String content, {String? id, String? image, String? receiverPlayerId}) async {
+  Future<void> sendPushNotifications(String title, String content,
+      {String? id, String? image, String? receiverPlayerId}) async {
     log('####$receiverPlayerId!');
     Map req = {
       'headings': {
